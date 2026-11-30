@@ -126,6 +126,7 @@ def _settings_read(db: Session) -> AdminSettings:
     return AdminSettings.model_validate(
         {
             "signup_bonus_tokens": pricing_service.signup_bonus_tokens(db),
+            "exam_check_tokens": pricing_service.exam_check_tokens(db),
             **{
                 package.product: {"tokens": package.tokens, "price_cents": package.price_cents}
                 for package in pricing_service.token_packages(db)
@@ -155,11 +156,12 @@ def get_settings(db: Session = Depends(get_db)) -> AdminSettings:
 def update_settings(
     payload: AdminSettings, db: Session = Depends(get_db), admin: User = Depends(require_admin)
 ) -> AdminSettings:
-    """Set the signup bonus and every price (ADR-0043) at once."""
+    """Set the signup bonus, every price (ADR-0043) and the exam check's price (ADR-0072) at once."""
     packages = _payload_packages(payload)
     pricing_service.set_prices(
         db,
         signup_bonus_tokens=payload.signup_bonus_tokens,
+        exam_check_tokens=payload.exam_check_tokens,
         packages={
             product: pricing_domain.TokenPackage(product, package.tokens, package.price_cents)
             for product, package in packages.items()
@@ -169,6 +171,7 @@ def update_settings(
         admin,
         "update_settings",
         signup_bonus_tokens=payload.signup_bonus_tokens,
+        exam_check_tokens=payload.exam_check_tokens,
         **{product: (package.tokens, package.price_cents) for product, package in packages.items()},
     )
     return _settings_read(db)

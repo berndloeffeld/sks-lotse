@@ -43,6 +43,9 @@ class TokenPackageSettings(BaseModel):
 class AdminSettings(BaseModel):
     # Both what GET /admin/settings returns and what PUT takes (the page submits the full form).
     signup_bonus_tokens: int = Field(ge=0, le=1_000)
+    # The Lotsen-Check of a whole exam (ADR-0072). Always set in what GET returns; a PUT without it
+    # (a settings page from before it existed) keeps the current price.
+    exam_check_tokens: int | None = Field(default=None, ge=1, le=1_000)
     tokens_s: TokenPackageSettings
     tokens_m: TokenPackageSettings
     tokens_l: TokenPackageSettings
@@ -145,6 +148,12 @@ class AdminExamQuestionExport(BaseModel):
     question_number: int | None
     answer_text: str | None
     outcome: str | None
+    # The Lotsen-Check's suggestion, if the whole exam was checked (ADR-0072).
+    ai_outcome: str | None
+    ai_sicher: bool | None
+    ai_feedback: str | None
+    ai_richtig_genannt: list[str] | None
+    ai_fehlt: list[str] | None
 
 
 class AdminExamAttemptExport(BaseModel):
@@ -156,6 +165,9 @@ class AdminExamAttemptExport(BaseModel):
     graded_at: datetime | None
     timed_out: bool
     counts_for_progress: bool
+    ai_check_status: str | None
+    ai_check_started_at: datetime | None
+    ai_check_tokens: int | None
     created_at: datetime
     questions: list[AdminExamQuestionExport]
 

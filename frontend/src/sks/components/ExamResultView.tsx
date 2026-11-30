@@ -1,3 +1,4 @@
+import { LotseSuggestion } from './AiAnswerCheck'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -99,6 +100,16 @@ export function ExamResultView({ exam }: { exam: Exam }) {
                   images={q.official_answer_images}
                   derivation={q.derivation}
                 />
+                {q.ai_outcome ? (
+                  <LotseSuggestion
+                    outcome={q.ai_outcome}
+                    sicher={q.ai_sicher}
+                    feedback={q.ai_feedback}
+                    richtigGenannt={q.ai_richtig_genannt}
+                    fehlt={q.ai_fehlt}
+                    footer="Der Vorschlag des Lotsen-Checks; die Bewertung oben ist deine."
+                  />
+                ) : null}
               </div>
             </details>
           ))}

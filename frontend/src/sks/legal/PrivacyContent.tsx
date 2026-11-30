@@ -104,9 +104,10 @@ export function PrivacyContent() {
         <p>
           Wenn Sie die Probeprüfung nutzen, speichern wir zu jeder Prüfung die zufällig zusammengestellten Fragen, die
           von Ihnen eingegebenen Antworttexte, Ihre Selbsteinschätzung je Frage, Start-, Abgabe- und
-          Bewertungszeitpunkt, die daraus berechnete Punktzahl und ob die Prüfung für Ihren Lernstand zählt; Ihre Wahl
-          dazu speichern wir auch mit dem Konto, als Vorgabe für die nächste Prüfung. Daraus erstellen wir die Statistik
-          in Ihrem Profil. Rechtsgrundlage ist ebenfalls Art. 6 Abs. 1 lit. b DSGVO. Diese Daten werden gespeichert,
+          Bewertungszeitpunkt, die daraus berechnete Punktzahl, ob die Prüfung für Ihren Lernstand zählt und
+          gegebenenfalls die Bewertungsvorschläge des Lotsen-Checks (siehe „KI-Prüfung Ihrer Antwort“); Ihre Wahl dazu
+          speichern wir auch mit dem Konto, als Vorgabe für die nächste Prüfung. Daraus erstellen wir die Statistik in
+          Ihrem Profil. Rechtsgrundlage ist ebenfalls Art. 6 Abs. 1 lit. b DSGVO. Diese Daten werden gespeichert,
           solange Ihr Konto besteht; einzelne Prüfungen können Sie jederzeit selbst löschen, mit dem Konto werden alle
           Prüfungen gelöscht. Bitte geben Sie in Ihren Antworten keine personenbezogenen Daten ein.
         </p>
@@ -175,16 +176,17 @@ export function PrivacyContent() {
           desselben Themas, damit Aussagen über die Musterantwort hinaus am Katalog geprüft werden können. Baut eine
           Aufgabe auf vorangegangenen auf (etwa bei den Kartenaufgaben), übermitteln wir zusätzlich diese
           vorangegangenen Aufgaben desselben Durchgangs mit Ihren Antworten darauf, damit Folgefehler erkannt werden
-          können. Anthropic erzeugt daraus einen Bewertungsvorschlag und eine kurze Rückmeldung, gegebenenfalls mit
-          einer Vermutung, wo ein Fehler liegt. Ihre E-Mail-Adresse, Ihr Name, Ihr Lernfortschritt sowie Antworten aus
-          anderen Lernrunden, Prüfungen oder Durchgängen werden nicht übermittelt.
+          können. Lassen Sie eine ganze Probeprüfung prüfen, übermitteln wir so jede Ihrer Antworten dieser Prüfung
+          einzeln, je mit ihrer Frage. Anthropic erzeugt daraus einen Bewertungsvorschlag und eine kurze Rückmeldung,
+          gegebenenfalls mit einer Vermutung, wo ein Fehler liegt. Ihre E-Mail-Adresse, Ihr Name, Ihr Lernfortschritt
+          sowie Antworten aus anderen Lernrunden, Prüfungen oder Durchgängen werden nicht übermittelt.
         </p>
         <p>
           Ob wir den Vorschlag speichern, richtet sich danach, ob wir die Antwort selbst speichern: Zu Fragen aus dem
           Fragenkatalog speichern oder protokollieren wir weder Ihre Antwort noch den Vorschlag. Bei Aufgaben, deren
-          Antworten wir ohnehin zu Ihrem Durchgang speichern (Kartenaufgaben), speichern wir den Vorschlag (Punkte und
-          Rückmeldung) dort mit, damit Sie ihn später wieder sehen; er wird mit dem Durchgang bzw. Ihrem Konto gelöscht.
-          Die Bewertung übernehmen Sie in jedem Fall selbst.
+          Antworten wir ohnehin zu Ihrem Durchgang speichern (Kartenaufgaben, Probeprüfung), speichern wir den Vorschlag
+          (Bewertung bzw. Punkte und Rückmeldung) dort mit, damit Sie ihn später wieder sehen; er wird mit dem Durchgang
+          bzw. Ihrem Konto gelöscht. Die Bewertung übernehmen Sie in jedem Fall selbst.
         </p>
         <p>
           Zum Schutz vor Missbrauchsversuchen erkennt unser System auffällige Antworten automatisiert; löst dieser
@@ -241,7 +243,7 @@ export function PrivacyContent() {
         </p>
       </ProseSection>
 
-      <p className="text-xs text-ink-soft">Stand: 27. November 2026</p>
+      <p className="text-xs text-ink-soft">Stand: 30. November 2026</p>
     </>
   )
 }

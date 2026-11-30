@@ -10,6 +10,7 @@ function primeBonus(tokens: number) {
   checkLimitsSource.prime({
     catalog_check_tokens: 1,
     chart_check_tokens: 2,
+    exam_check_tokens: 20,
     check_max_answer_chars: 1000,
     signup_bonus_tokens: tokens,
   } as PublicPricing)

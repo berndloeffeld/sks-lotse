@@ -54,7 +54,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'tokens',
     question: 'Was ist ein Token?',
     answer:
-      'Ein Token ist die Einheit, mit der der Lotsen-Check (die KI-Antwortprüfung) bezahlt wird: 1 Token je Frage aus dem Katalog, 2 Tokens je Aufgabe einer Kartenaufgabe (dort rechnet der Lotse deine Werte nach und sucht deinen Fehler); der Preis und dein Guthaben stehen jeweils auf dem Knopf. Bei der Anmeldung bekommst du ein paar Tokens geschenkt; weitere lassen sich in Paketen nachkaufen; die aktuellen Pakete und Preise stehen unter [Preise](/pricing). Tokens verfallen nicht durch Zeitablauf, gehen aber mit deinem Konto verloren, wenn es gelöscht wird – auch wenn wir es nach zwölf Monaten ohne Login löschen (das kündigen wir nach Möglichkeit vorher per E-Mail an).',
+      'Ein Token ist die Einheit, mit der der Lotsen-Check (die KI-Antwortprüfung) bezahlt wird: 1 Token je Frage aus dem Katalog, 2 Tokens je Aufgabe einer Kartenaufgabe (dort rechnet der Lotse deine Werte nach und sucht deinen Fehler), 20 Tokens für eine ganze Probeprüfung; der Preis und dein Guthaben stehen jeweils auf dem Knopf. Bei der Anmeldung bekommst du ein paar Tokens geschenkt; weitere lassen sich in Paketen nachkaufen; die aktuellen Pakete und Preise stehen unter [Preise](/pricing). Tokens verfallen nicht durch Zeitablauf, gehen aber mit deinem Konto verloren, wenn es gelöscht wird – auch wenn wir es nach zwölf Monaten ohne Login löschen (das kündigen wir nach Möglichkeit vorher per E-Mail an).',
   },
   {
     id: 'tokens-kaufen',
@@ -84,7 +84,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'pruefungssimulation',
     question: 'Was ist die Probeprüfung?',
     answer:
-      'Ein zufälliger Fragebogen mit 30 Fragen und 90 Minuten Zeit, ohne Hilfen. Die Fragen sind wie von den Prüfungsausschüssen veröffentlicht auf die Fächer aufgeteilt (Navigation 9, Schifffahrtsrecht 7, Wetterkunde 5, Seemannschaft 9). Danach bewertest du dich Frage für Frage. Nach der Auswertung zählt deine Selbsteinschätzung für den Lernstand wie beim Üben, auch „Teilweise richtig“ und „Falsch“; eine schwache Probeprüfung kann ihn also senken. Mit einem Häkchen vor dem Start machst du daraus eine reine Probe, die deinen Lernstand nicht verändert; deine Wahl wird für die nächste Probeprüfung gemerkt. Die Kartenaufgabe ist nicht Teil der Probeprüfung; sie hat einen eigenen Bereich, siehe „Was sind die Kartenaufgaben?“.',
+      'Ein zufälliger Fragebogen mit 30 Fragen und 90 Minuten Zeit, ohne Hilfen. Die Fragen sind wie von den Prüfungsausschüssen veröffentlicht auf die Fächer aufgeteilt (Navigation 9, Schifffahrtsrecht 7, Wetterkunde 5, Seemannschaft 9). Danach bewertest du dich Frage für Frage. Oder du lässt für 20 Tokens den Lotsen alle Antworten auf einmal prüfen: Dann siehst du einzeln nur die, die er nicht sicher als richtig bewertet, mit seinem Vorschlag, und übernimmst den Rest mit einem Klick. Nach der Auswertung zählt deine Selbsteinschätzung für den Lernstand wie beim Üben, auch „Teilweise richtig“ und „Falsch“; eine schwache Probeprüfung kann ihn also senken. Mit einem Häkchen vor dem Start machst du daraus eine reine Probe, die deinen Lernstand nicht verändert; deine Wahl wird für die nächste Probeprüfung gemerkt. Die Kartenaufgabe ist nicht Teil der Probeprüfung; sie hat einen eigenen Bereich, siehe „Was sind die Kartenaufgaben?“.',
   },
   {
     id: 'daten',

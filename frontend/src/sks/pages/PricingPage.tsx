@@ -39,7 +39,7 @@ export function PricingPage() {
         <h2 className={sectionHeading}>Tokens für den Lotsen-Check</h2>
         <p className="text-ink-soft">
           Ein Token berechtigt zu einem automatisierten KI-Bewertungsvorschlag für eine Katalogfrage, eine Aufgabe einer
-          Kartenaufgabe kostet zwei Tokens.{' '}
+          Kartenaufgabe kostet zwei Tokens, die Prüfung einer ganzen Probeprüfung 20 Tokens.{' '}
           {data
             ? `Bei der Anmeldung gibt es ${data.signup_bonus_tokens} Tokens geschenkt; weitere Tokens lassen sich in Paketen nachkaufen.`
             : 'Tokens gibt es in Paketen.'}{' '}

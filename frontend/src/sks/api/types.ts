@@ -31,10 +31,20 @@ export type QuestionProgress = Schemas['QuestionProgressRead']
 export type RefreshSummary = Schemas['RefreshSummaryRead']
 
 export type ExamSummary = Narrow<Schemas['ExamSummary'], { status: ExamStatus; result: ExamResult | null }>
-export type ExamQuestion = Narrow<Schemas['ExamQuestionRead'], { outcome: GradingOutcome | null }>
+export type ExamQuestion = Narrow<
+  Schemas['ExamQuestionRead'],
+  { outcome: GradingOutcome | null; ai_outcome: GradingOutcome | null }
+>
+// The Lotsen-Check of a whole exam (ADR-0072); null = not run.
+export type ExamAiCheckStatus = 'running' | 'done' | 'failed'
 export type Exam = Narrow<
   Schemas['ExamRead'],
-  { status: ExamStatus; result: ExamResult | null; questions: ExamQuestion[] }
+  {
+    status: ExamStatus
+    result: ExamResult | null
+    questions: ExamQuestion[]
+    ai_check_status: ExamAiCheckStatus | null
+  }
 >
 export type ExamStats = Narrow<
   Schemas['ExamStats'],

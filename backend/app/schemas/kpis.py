@@ -57,6 +57,7 @@ class MonetizationKpis(BaseModel):
     # Lotsen-Checks that ran (a failed one is refunded and not counted), by kind, and their tokens.
     lotse_checks_catalog_24h: int
     lotse_checks_chart_24h: int
+    lotse_checks_exam_24h: int
     tokens_spent_24h: int
     tokens_spent_7d: int
     # Stripe purchases only (purchases.granted_by = "stripe"); revenue in euro cents, gross.
@@ -109,6 +110,7 @@ class DailyKpis(BaseModel):
     # From lotse_check_log, which keeps 30 days: older days read 0.
     lotse_checks_catalog: int
     lotse_checks_chart: int
+    lotse_checks_exam: int
     tokens_spent: int
     # Stripe only, gross euro cents, as in MonetizationKpis.
     purchases: int

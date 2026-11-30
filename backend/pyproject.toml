@@ -62,6 +62,7 @@ only_mutate = [
     "app/services/catalog.py",
     "app/services/otp_codes.py",
     "app/services/exam.py",
+    "app/services/exam_check.py",
     "app/services/admin_users.py",
     "app/services/blocklist.py",
     "app/services/admin_mfa.py",

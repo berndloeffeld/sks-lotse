@@ -418,6 +418,7 @@ def test_lotsen_checks_tokens_and_stripe_purchases_are_counted_in_their_windows(
     check("chart", 2, timedelta(hours=3))
     check("catalog", 1, timedelta(days=3))
     check("chart", 2, timedelta(days=8))
+    check("exam", 20, timedelta(hours=4))
 
     def purchase(by, cents, ago, tokens=100):
         db_session.add(
@@ -440,8 +441,12 @@ def test_lotsen_checks_tokens_and_stripe_purchases_are_counted_in_their_windows(
 
     money = compute_kpis(db_session, NOW).monetization
 
-    assert (money.lotse_checks_catalog_24h, money.lotse_checks_chart_24h) == (2, 1)
-    assert (money.tokens_spent_24h, money.tokens_spent_7d) == (4, 5)
+    assert (money.lotse_checks_catalog_24h, money.lotse_checks_chart_24h, money.lotse_checks_exam_24h) == (
+        2,
+        1,
+        1,
+    )
+    assert (money.tokens_spent_24h, money.tokens_spent_7d) == (24, 25)
     assert (money.purchases_24h, money.purchases_7d) == (1, 2)
     assert (money.revenue_cents_24h, money.revenue_cents_7d) == (499, 1498)
 
@@ -463,7 +468,7 @@ def test_the_report_text_has_the_new_sections(db_session):
     text = format_report(compute_kpis(db_session, NOW))
 
     assert "Kartenaufgaben-Läufe 24 h gestartet / abgeschlossen: 0 / 0" in text
-    assert "Lotsen-Checks 24 h Katalog / Kartenaufgabe: 0 / 1" in text
+    assert "Lotsen-Checks 24 h Katalog / Kartenaufgabe / Probeprüfung: 0 / 1 / 0" in text
     assert "Verbrauchte Tokens 24 h / 7 Tage: 2 / 2" in text
     assert "Käufe 24 h / 7 Tage: 1 / 1" in text
     assert "Umsatz 24 h / 7 Tage: 12,50 EUR / 12,50 EUR" in text
@@ -536,7 +541,13 @@ def test_daily_active_users_count_each_learner_once_across_all_activities(db_ses
 
 def test_daily_checks_tokens_and_revenue_split_by_kind_and_stripe_only(db_session):
     user = _user(db_session, "buyer")
-    for kind, tokens, ago in [("catalog", 1, 1), ("catalog", 1, 2), ("chart", 2, 3), ("chart", 2, 30)]:
+    for kind, tokens, ago in [
+        ("catalog", 1, 1),
+        ("catalog", 1, 2),
+        ("chart", 2, 3),
+        ("chart", 2, 30),
+        ("exam", 20, 4),
+    ]:
         db_session.add(LotseCheckLog(kind=kind, tokens=tokens, checked_at=NOW - timedelta(hours=ago)))
     for by, cents in [("stripe", 499), ("stripe", 999), ("admin_manual", 500), ("signup", None)]:
         db_session.add(
@@ -553,7 +564,8 @@ def test_daily_checks_tokens_and_revenue_split_by_kind_and_stripe_only(db_sessio
 
     today, yesterday = _series(db_session)["2026-09-20"], _series(db_session)["2026-09-19"]
 
-    assert (today.lotse_checks_catalog, today.lotse_checks_chart, today.tokens_spent) == (2, 1, 4)
+    assert (today.lotse_checks_catalog, today.lotse_checks_chart, today.lotse_checks_exam) == (2, 1, 1)
+    assert today.tokens_spent == 24
     assert (yesterday.lotse_checks_catalog, yesterday.lotse_checks_chart, yesterday.tokens_spent) == (0, 1, 2)
     assert (today.purchases, today.revenue_cents) == (2, 1498)
 

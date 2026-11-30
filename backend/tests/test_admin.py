@@ -17,6 +17,7 @@ from tests.helpers import FIXTURE_EMAIL, fixture_user, make_admin, progress_stat
 # care about a specific value still have to send one.
 _SETTINGS_PAYLOAD = {
     "signup_bonus_tokens": 6,
+    "exam_check_tokens": 20,
     "tokens_s": {"tokens": 20, "price_cents": 299},
     "tokens_m": {"tokens": 50, "price_cents": 599},
     "tokens_l": {"tokens": 100, "price_cents": 999},
@@ -428,6 +429,7 @@ def test_admin_can_change_prices_and_packages(client, db_session, auth_headers, 
     changed = {
         **_SETTINGS_PAYLOAD,
         "signup_bonus_tokens": 3,
+        "exam_check_tokens": 15,
         "tokens_s": {"tokens": 15, "price_cents": 249},
     }
     response = client.put("/api/v1/admin/settings", json=changed, headers=auth_headers)
@@ -445,8 +447,29 @@ def test_admin_can_change_prices_and_packages(client, db_session, auth_headers, 
         "checkout_enabled": False,
         "catalog_check_tokens": 1,
         "chart_check_tokens": 2,
+        "exam_check_tokens": 15,
         "check_max_answer_chars": 1000,
     }
+
+
+def test_a_settings_page_without_the_exam_price_keeps_it(client, db_session, auth_headers, monkeypatch):
+    # The frontend deploys apart from the backend: an older settings page doesn't send it.
+    make_admin(monkeypatch)
+    client.put(
+        "/api/v1/admin/settings", json={**_SETTINGS_PAYLOAD, "exam_check_tokens": 12}, headers=auth_headers
+    )
+    older = {k: v for k, v in _SETTINGS_PAYLOAD.items() if k != "exam_check_tokens"}
+    response = client.put("/api/v1/admin/settings", json=older, headers=auth_headers)
+    assert response.json()["exam_check_tokens"] == 12
+
+
+@pytest.mark.parametrize("value", [0, 1_001, "x"])
+def test_admin_settings_reject_an_invalid_exam_price(client, db_session, auth_headers, monkeypatch, value):
+    make_admin(monkeypatch)
+    response = client.put(
+        "/api/v1/admin/settings", json={**_SETTINGS_PAYLOAD, "exam_check_tokens": value}, headers=auth_headers
+    )
+    assert response.status_code == 422
 
 
 @pytest.mark.parametrize("value", [-1, 1_000_001, "x", None])
@@ -501,7 +524,7 @@ def test_admin_actions_are_audit_logged_without_personal_data(
         f"admin action: admin={admin.id} action=get_user target_user={target_id}",
         f"admin action: admin={admin.id} action=update_user target_user={target_id} grant_tokens=5",
         f"admin action: admin={admin.id} action=update_settings "
-        "signup_bonus_tokens=6 tokens_s=(20, 299) tokens_m=(50, 599) "
+        "signup_bonus_tokens=6 exam_check_tokens=20 tokens_s=(20, 299) tokens_m=(50, 599) "
         "tokens_l=(100, 999) tokens_xl=(200, 1699)",
         f"admin action: admin={admin.id} action=export_user target_user={target_id}",
         f"admin action: admin={admin.id} action=delete_user target_user={target_id}",

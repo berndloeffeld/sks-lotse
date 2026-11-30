@@ -375,6 +375,123 @@ describe('ExamRunPage', () => {
     expect(scrollBy).toHaveBeenCalledWith({ top: 42, behavior: 'smooth' })
   })
 
+  it('checks the whole exam, shows only what needs a look and takes the rest over in one step', async () => {
+    const user = userEvent.setup()
+    useAuthStore.setState({ isAuthenticated: true, isLoading: false, user: makeUser({ token_balance: 25 }) })
+    const questions = [
+      examQuestion(1, { answer_text: 'A1', official_answer: 'Amtlich 1' }),
+      examQuestion(2, { answer_text: 'A2', official_answer: 'Amtlich 2' }),
+      examQuestion(3, { answer_text: 'A3', official_answer: 'Amtlich 3' }),
+    ]
+    const grading = makeExam({ status: 'grading', answered_count: 3, question_count: 3, questions })
+    const suggested = (pos: number, extra: object) => ({ ...questions[pos - 1], ...extra })
+    const checked: Exam = {
+      ...grading,
+      ai_check_status: 'done',
+      questions: [
+        suggested(1, { ai_outcome: 'richtig', ai_sicher: true, ai_feedback: 'Passt.' }),
+        suggested(2, { ai_outcome: 'richtig', ai_sicher: false, ai_feedback: 'Knapp.' }),
+        suggested(3, { ai_outcome: 'richtig', ai_sicher: true, ai_feedback: 'Passt.' }),
+      ],
+    }
+    const afterReview: Exam = {
+      ...checked,
+      questions: [
+        checked.questions[0],
+        { ...checked.questions[1], outcome: 'teilweise_richtig' },
+        checked.questions[2],
+      ],
+    }
+    const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input)
+      if (url.endsWith('/auth/me')) return jsonResponse(makeUser({ token_balance: 5 }))
+      if (init?.method === 'POST' && url.endsWith('/exams/7/ai-check')) return jsonResponse(checked, 202)
+      if (init?.method === 'PUT' && url.includes('/questions/2/grade')) return jsonResponse(afterReview)
+      if (init?.method === 'PUT' && url.endsWith('/grades/accept-suggestions')) return jsonResponse(graded(5))
+      return jsonResponse(grading)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    renderRun()
+
+    await user.click(await screen.findByRole('button', { name: /Ganze Prüfung vom Lotsen bewerten lassen/ }))
+
+    // Only the unsure one comes one by one, its suggestion preselected.
+    expect(await screen.findByText('Knapp.')).toBeInTheDocument()
+    expect(screen.getByText(/unsicher/)).toBeInTheDocument()
+    expect(screen.getByText(/noch 1 Antwort anzusehen/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Richtig')).toBeChecked()
+    await user.click(screen.getByLabelText('Teilweise richtig'))
+    await user.click(screen.getByRole('button', { name: 'Weiter' }))
+
+    expect(await screen.findByRole('heading', { name: /2 Antworten hat der Lotse sicher als richtig bewertet/ }))
+    await user.click(screen.getByRole('button', { name: 'Alle 2 Vorschläge übernehmen' }))
+    expect(await screen.findByRole('heading', { name: 'Ergebnis der Probeprüfung' })).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining('/exams/7/grades/accept-suggestions'),
+      expect.objectContaining({ method: 'PUT', body: JSON.stringify({ positions: [1, 3] }) }),
+    )
+  })
+
+  it('lets the learner grade a sure suggestion themself instead of taking it over', async () => {
+    const user = userEvent.setup()
+    const exam = makeExam({
+      status: 'grading',
+      ai_check_status: 'done',
+      questions: [
+        examQuestion(1, { answer_text: 'A1', official_answer: 'Amtlich 1', ai_outcome: 'richtig', ai_sicher: true }),
+      ],
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse(exam)),
+    )
+    renderRun()
+    await user.click(await screen.findByText(/Frage 1 · /))
+    await user.click(screen.getByRole('button', { name: 'Selbst bewerten' }))
+    expect(await screen.findByRole('button', { name: 'Weiter' })).toBeInTheDocument()
+    expect(screen.getByLabelText('Richtig')).toBeChecked()
+  })
+
+  it('waits for a running check and then shows its result', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const running = makeExam({ status: 'grading', ai_check_status: 'running', answered_count: 2 })
+    const done = { ...running, ai_check_status: 'failed' as const }
+    let reads = 0
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).endsWith('/auth/me')) return jsonResponse(makeUser())
+        reads += 1
+        return jsonResponse(reads === 1 ? running : done)
+      }),
+    )
+    renderRun()
+    expect(await screen.findByText(/Der Lotse prüft deine 2 Antworten/)).toBeInTheDocument()
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2100)
+    })
+    expect(await screen.findByText(/Deine Tokens hast du zurück/)).toBeInTheDocument()
+  })
+
+  it('says when the exam was already checked', async () => {
+    const user = userEvent.setup()
+    useAuthStore.setState({ isAuthenticated: true, isLoading: false, user: makeUser({ token_balance: 25 }) })
+    const grading = makeExam({
+      status: 'grading',
+      answered_count: 1,
+      questions: [examQuestion(1, { answer_text: 'A' })],
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) =>
+        init?.method === 'POST' ? jsonResponse({ detail: 'x' }, 409) : jsonResponse(grading),
+      ),
+    )
+    renderRun()
+    await user.click(await screen.findByRole('button', { name: /Ganze Prüfung vom Lotsen bewerten lassen/ }))
+    expect(await screen.findByText('Diese Prüfung hat der Lotse schon geprüft.')).toBeInTheDocument()
+  })
+
   it('explains an unanswered exam question instead of asking to write one', async () => {
     aiGradingUser()
     const grading = makeExam({
@@ -484,6 +601,20 @@ describe('ExamRunPage', () => {
       expect.stringContaining('/exams/7'),
       expect.objectContaining({ method: 'DELETE' }),
     )
+  })
+
+  it('shows the Lotsen-Check suggestion next to the grade of a finished exam', async () => {
+    const user = userEvent.setup()
+    const finished = graded(2)
+    finished.questions[0] = { ...finished.questions[0], ai_outcome: 'falsch', ai_sicher: true, ai_feedback: 'Fehlt.' }
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse(finished)),
+    )
+    renderRun()
+    await user.click(await screen.findByText('Frage 1?'))
+    expect(screen.getByText('Lotsen-Vorschlag: Falsch')).toBeInTheDocument()
+    expect(screen.getByText('Fehlt.')).toBeInTheDocument()
   })
 
   it('says when a finished exam did not count for the Lernstand', async () => {

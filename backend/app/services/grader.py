@@ -27,6 +27,9 @@ Zähle, welche wesentlichen Punkte der Musterantwort die Antwort des Lernenden i
 - falsch: kein wesentlicher Punkt der Musterantwort wird genannt oder die Antwort widerspricht ihr. \
 Aussagen, die plausibel klingen, aber nicht in der Musterantwort stehen, bringen keine Punkte. \
 Teilweise richtig gibt es nie allein für eine sinnvolle Nebensache.
+Jede Angabe der Musterantwort ist ein eigener Punkt: nennt sie etwa Richtung und Stärke, \
+zwei Teilfragen oder einen Zahlenwert, fehlt ein Punkt, sobald eines davon fehlt. \
+Bricht die Antwort mitten im Satz oder Wort ab, ist sie nie richtig: werte nur, was dasteht.
 In <thema> stehen, falls vorhanden, weitere amtliche Fragen und Antworten aus demselben Thema \
 des Katalogs. Sie bringen nie Punkte für diese Frage, dienen aber zur Prüfung von Aussagen der Antwort, \
 die über die Musterantwort hinausgehen:
@@ -37,6 +40,12 @@ ist etwas Falsches behauptet: höchstens teilweise_richtig, und sie gehört in f
 mit dem Hinweis was stimmt.
 Feedback: höchstens 2 kurze Sätze auf Deutsch, du-Form, sachlich, ein Gesamteindruck. \
 Lobe nichts, was nicht in der Musterantwort steht. Bei richtig genügt eine kurze Bestätigung.
+sicher: true, wenn die Note eindeutig ist. false, wenn du zwischen zwei Noten schwankst, \
+die Antwort mehrdeutig oder nur sinngemäß und schwer zuzuordnen ist, die Musterantwort selbst \
+Spielraum lässt oder du ohne die Abbildung nicht sicher urteilen kannst. \
+Im Zweifel false: dann schaut der Lernende die Antwort selbst an. \
+richtig mit sicher true nur, wenn du jeden wesentlichen Punkt der Musterantwort einzeln \
+in der Antwort wiederfindest.
 Bei teilweise_richtig und falsch füllst du zusätzlich zwei Listen, jeweils höchstens 4 Einträge \
 mit je höchstens 12 Wörtern, in der Sprache der Musterantwort:
 - richtig_genannt: wesentliche Punkte der Musterantwort, die die Antwort inhaltlich nennt.
@@ -68,6 +77,9 @@ class GradeResult(BaseModel):
     # Also the Anthropic structured-output schema (see output_format= below) — never add a field
     # here that isn't meant for the model to produce itself.
     outcome: GradingOutcome
+    # Whether the model is sure of that outcome; the exam check (ADR-0072) shows the learner only
+    # the answers that are not "richtig" or not sure. Without a default, like the lists below.
+    sicher: bool
     feedback: str
     # Only filled for teilweise_richtig/falsch (cost: output tokens) — the UI shows them as a checklist.
     # Deliberately without defaults: a field with a default is optional in the JSON schema, and the
@@ -217,7 +229,9 @@ def grade_answer(
     )
     if _looks_injected(parsed, learner_answer):
         return GradedAnswer(
-            GradeResult(outcome="falsch", feedback=_FALLBACK_FEEDBACK, richtig_genannt=[], fehlt=[]),
+            GradeResult(
+                outcome="falsch", sicher=True, feedback=_FALLBACK_FEEDBACK, richtig_genannt=[], fehlt=[]
+            ),
             sanitized=True,
         )
     return GradedAnswer(parsed, sanitized=False)

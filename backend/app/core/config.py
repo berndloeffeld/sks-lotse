@@ -137,6 +137,8 @@ class Settings(BaseSettings):
     # Per question and day, so nobody rephrases until it says "richtig" (ADR-0043: the token
     # balance itself is the spending control, this is just an abuse guard).
     grading_max_per_question_per_day: int = 2
+    # Lotsen-Checks of a whole exam per learner and day (ADR-0072): an abuse guard on top of the price.
+    grading_max_exam_checks_per_day: int = 3
     # LLM calls in flight at once, across all accounts. The endpoint is sync, so each call holds one of
     # the server's worker threads for up to the timeout — without a cap a few accounts could starve the
     # whole API. Past the cap the check answers 503 (tokens refunded) instead of queueing.
