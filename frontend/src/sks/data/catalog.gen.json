@@ -460,7 +460,33 @@
    "answer_text": "1. In den Leuchtfeuerverzeichnissen bzw. in der List of Lights sowie auszugsweise in den Seekarten.\n2. In der Karte 1/INTInternational Hydrographic 1 des BSH.\n3. Schwimmende Schifffahrtszeichen zusätzlich in der Anlage I zur SeeSchStrO (z. B. Tonnen des Lateral- bzw. Kardinalsystems).",
    "question_images": [],
    "answer_images": [],
-   "derivation": []
+   "derivation": [
+    {
+     "text": "Merkmale eines Schifffahrtszeichens sind alles, woran man es erkennt – bei Tag **Form, Farbe und Toppzeichen**, bei Nacht die **Kennung des Feuers** (Farbe, Rhythmus, Wiederkehr), dazu Position und Tragweite.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Alle Leuchtfeuer, auch die auf Tonnen, sind mit diesen Merkmalen vollständig im **Leuchtfeuerverzeichnis** beschrieben, international in der britischen **List of Lights**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Die Seekarte zeigt dieselben Angaben nur gekürzt neben dem Symbol, etwa „Fl(2)R.6s\" – also **auszugsweise**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Was diese Symbole und Abkürzungen bedeuten, erklärt das Zeichenheft zur Seekarte, die **Karte 1/INT 1** des BSH.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Für die schwimmenden Zeichen kommt das Recht hinzu – die SeeSchStrO legt in **Anlage I** fest, wie Tonnen aussehen und was sie bedeuten, etwa im Lateral- und im Kardinalsystem.",
+     "table": null,
+     "image": null
+    }
+   ]
   },
   {
    "subject": "navigation",
@@ -5293,7 +5319,33 @@
    "answer_text": "Mistral, Scirocco, Bora und Etesien/Meltemi.",
    "question_images": [],
    "answer_images": [],
-   "derivation": []
+   "derivation": [
+    {
+     "text": "Rund um das Mittelmeer stehen hohe Gebirge, im Süden liegt die Sahara. Wo Luft durch Täler, über Berge oder aus der Wüste aufs Meer strömt, entstehen **starke regionale Winde**, die beim küstennahen Segeln schnell und heftig einsetzen.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": null,
+     "table": null,
+     "image": {
+      "src": "wetterkunde-37-mittelmeerwinde.svg",
+      "width": 780,
+      "height": 380,
+      "alt": "Skizze des Mittelmeers mit vier Windpfeilen. Der Mistral weht von Norden durch das Rhônetal in den Golfe du Lion, die Bora von Nordosten über die Berge der Balkanküste in die Adria, die Etesien oder der Meltemi von Norden über die Ägäis. Der Scirocco weht aus der Sahara nach Norden über das Meer Richtung Sizilien und Italien."
+     }
+    },
+    {
+     "text": "Von Norden kommen drei – der **Mistral** durch das Rhônetal in den Golfe du Lion, die **Bora** von den Bergen der Balkanküste in die Adria und die **Etesien**, auch **Meltemi** genannt, über die Ägäis.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Von Süden kommt der **Scirocco**, heiße Luft aus der Sahara.",
+     "table": null,
+     "image": null
+    }
+   ]
   },
   {
    "subject": "wetterkunde",
@@ -5303,7 +5355,28 @@
    "answer_text": "Mit Bora.",
    "question_images": [],
    "answer_images": [],
-   "derivation": []
+   "derivation": [
+    {
+     "text": "Die Adria liegt zwischen Italien und der Balkanküste. Auf der Ostseite fallen hohe Berge steil zum Meer ab.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Sammelt sich dahinter kalte Luft, stürzt sie über die Kämme als kalter, sehr böiger **Fallwind** aus Nordost auf die Adria – die **Bora**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": null,
+     "table": null,
+     "image": {
+      "src": "wetterkunde-37-mittelmeerwinde.svg",
+      "width": 780,
+      "height": 380,
+      "alt": "Skizze des Mittelmeers mit vier Windpfeilen. Der Mistral weht von Norden durch das Rhônetal in den Golfe du Lion, die Bora von Nordosten über die Berge der Balkanküste in die Adria, die Etesien oder der Meltemi von Norden über die Ägäis. Der Scirocco weht aus der Sahara nach Norden über das Meer Richtung Sizilien und Italien."
+     }
+    }
+   ]
   },
   {
    "subject": "wetterkunde",
@@ -5313,7 +5386,28 @@
    "answer_text": "Mit den Etesien/dem Meltemi.",
    "question_images": [],
    "answer_images": [],
-   "derivation": []
+   "derivation": [
+    {
+     "text": "Im Sommer liegt über dem Balkan meist **höherer Druck**, im Südosten über Vorderasien ein **Hitzetief**. Dazwischen weht über die Ägäis ein beständiger, oft kräftiger **Nordwind**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Er kommt jeden Sommer wieder, daher der Name **Etesien** (griechisch für „jährliche Winde\"). Heute heißt er meist **Meltemi**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": null,
+     "table": null,
+     "image": {
+      "src": "wetterkunde-37-mittelmeerwinde.svg",
+      "width": 780,
+      "height": 380,
+      "alt": "Skizze des Mittelmeers mit vier Windpfeilen. Der Mistral weht von Norden durch das Rhônetal in den Golfe du Lion, die Bora von Nordosten über die Berge der Balkanküste in die Adria, die Etesien oder der Meltemi von Norden über die Ägäis. Der Scirocco weht aus der Sahara nach Norden über das Meer Richtung Sizilien und Italien."
+     }
+    }
+   ]
   },
   {
    "subject": "wetterkunde",
