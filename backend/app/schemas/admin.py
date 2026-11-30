@@ -43,6 +43,9 @@ class TokenPackageSettings(BaseModel):
 class AdminSettings(BaseModel):
     # Both what GET /admin/settings returns and what PUT takes (the page submits the full form).
     signup_bonus_tokens: int = Field(ge=0, le=1_000)
+    # The Lotsen-Check of a whole exam (ADR-0072). Always set in what GET returns; a PUT without it
+    # (a settings page from before it existed) keeps the current price.
+    exam_check_tokens: int | None = Field(default=None, ge=1, le=1_000)
     tokens_s: TokenPackageSettings
     tokens_m: TokenPackageSettings
     tokens_l: TokenPackageSettings

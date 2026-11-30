@@ -17,6 +17,7 @@ interface PackageForm {
 
 interface SettingsForm {
   signupBonusTokens: string
+  examCheckTokens: string
   packages: Record<PackageProduct, PackageForm>
 }
 
@@ -29,6 +30,7 @@ function toForm(settings: AdminSettings): SettingsForm {
   ) as Record<PackageProduct, PackageForm>
   return {
     signupBonusTokens: String(settings.signup_bonus_tokens),
+    examCheckTokens: String(settings.exam_check_tokens ?? ''),
     packages,
   }
 }
@@ -54,9 +56,11 @@ function buildPayload(form: SettingsForm): AdminSettings | null {
     if (tokens === null || priceCents === null) return null
     packages[product] = { tokens, price_cents: priceCents }
   }
-  if (signupBonusTokens === null) return null
+  const examCheckTokens = parseWholeNumber(form.examCheckTokens)
+  if (signupBonusTokens === null || examCheckTokens === null || examCheckTokens < 1) return null
   return {
     signup_bonus_tokens: signupBonusTokens,
+    exam_check_tokens: examCheckTokens,
     ...(packages as Record<PackageProduct, TokenPackageSettings>),
   }
 }
@@ -64,7 +68,8 @@ function buildPayload(form: SettingsForm): AdminSettings | null {
 const INPUT = 'border border-ink-soft bg-surface px-3 py-2 text-base text-ink sm:text-sm'
 const LABEL = 'flex flex-col gap-1 text-sm text-ink-soft'
 
-// App-wide admin settings (/admin/settings): every token-package price and the signup bonus (ADR-0043).
+// App-wide admin settings (/admin/settings): every token-package price and the signup bonus (ADR-0043),
+// and what the Lotsen-Check of a whole exam costs (ADR-0072).
 // AdminLayout does the admin check. PUT replaces all of it at once, so the form always submits
 // the full set, not just the field the operator touched.
 export function AdminSettingsPage() {
@@ -93,7 +98,9 @@ function SettingsEditor({ initial }: { initial: AdminSettings }) {
     setSaved(false)
     const payload = buildPayload(form)
     if (!payload) {
-      setError('Bitte bei jedem Feld eine gültige, nicht-negative Zahl eingeben.')
+      setError(
+        'Bitte bei jedem Feld eine gültige, nicht-negative Zahl eingeben; der Lotsen-Check der Probeprüfung kostet mindestens 1 Token.',
+      )
       return
     }
     await run(async () => {
@@ -119,6 +126,20 @@ function SettingsEditor({ initial }: { initial: AdminSettings }) {
             onChange={(event) => setForm({ ...form, signupBonusTokens: event.target.value })}
             className={INPUT}
           />
+        </label>
+        <label className={LABEL} htmlFor="exam-check-tokens">
+          Tokens für den Lotsen-Check einer ganzen Probeprüfung
+          <input
+            id="exam-check-tokens"
+            type="number"
+            min={1}
+            value={form.examCheckTokens}
+            onChange={(event) => setForm({ ...form, examCheckTokens: event.target.value })}
+            className={INPUT}
+          />
+          <span className="text-xs">
+            Gilt für Läufe, die danach starten; ein laufender behält seinen Preis, auch für Erstattungen.
+          </span>
         </label>
         {PACKAGE_PRODUCTS.map((product) => (
           <fieldset key={product} className="flex flex-col gap-2 border border-border p-3">

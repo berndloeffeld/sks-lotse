@@ -8230,7 +8230,7 @@
                               "value": "application/json"
                             }
                           ],
-                          "body": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  }\n}",
+                          "body": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"exam_check_tokens\": \"<integer>\"\n}",
                           "cookie": [],
                           "_postman_previewlanguage": "json"
                         }
@@ -8245,7 +8245,7 @@
                       "request": {
                         "name": "Update Settings",
                         "description": {
-                          "content": "Set the signup bonus and every price (ADR-0043) at once.",
+                          "content": "Set the signup bonus, every price (ADR-0043) and the exam check's price (ADR-0072) at once.",
                           "type": "text/plain"
                         },
                         "url": {
@@ -8274,7 +8274,7 @@
                         "method": "PUT",
                         "body": {
                           "mode": "raw",
-                          "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  }\n}",
+                          "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"exam_check_tokens\": \"<integer>\"\n}",
                           "options": {
                             "raw": {
                               "headerFamily": "json",
@@ -8330,7 +8330,7 @@
                             "method": "PUT",
                             "body": {
                               "mode": "raw",
-                              "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  }\n}",
+                              "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"exam_check_tokens\": \"<integer>\"\n}",
                               "options": {
                                 "raw": {
                                   "headerFamily": "json",
@@ -8347,7 +8347,7 @@
                               "value": "application/json"
                             }
                           ],
-                          "body": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  }\n}",
+                          "body": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"exam_check_tokens\": \"<integer>\"\n}",
                           "cookie": [],
                           "_postman_previewlanguage": "json"
                         },
@@ -8388,7 +8388,7 @@
                             "method": "PUT",
                             "body": {
                               "mode": "raw",
-                              "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  }\n}",
+                              "raw": "{\n  \"signup_bonus_tokens\": \"<integer>\",\n  \"tokens_s\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_m\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_l\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"tokens_xl\": {\n    \"tokens\": \"<integer>\",\n    \"price_cents\": \"<integer>\"\n  },\n  \"exam_check_tokens\": \"<integer>\"\n}",
                               "options": {
                                 "raw": {
                                   "headerFamily": "json",

@@ -82,7 +82,7 @@ Learners can have their own answer checked by the "Lotse". An AI (Claude by Anth
 
 One add-on, and no advertising:
 - **Free for good** is the basic function the AGB name (section 4): practising questions, the official answers and the learning status. The Kartenaufgaben and the Probeprüfung are free today as well; the pricing page says it the same way ("derzeit").
-- **Tokens for the Lotsen-Check** in four packages (starting prices: S 20 tokens 2.99 €, M 50 tokens 5.99 €, L 100 tokens 9.99 €, XL 200 tokens 16.99 €), with a free starting balance for new accounts (10 tokens at the moment). Payment via Stripe (credit card and other methods), and a confirmation email follows the purchase. The operator can change the prices and the starting balance, and the prices are shown publicly on the pricing page.
+- **Tokens for the Lotsen-Check** in four packages (starting prices: S 20 tokens 2.99 €, M 50 tokens 5.99 €, L 100 tokens 9.99 €, XL 200 tokens 16.99 €), with a free starting balance for new accounts (10 tokens at the moment). Payment via Stripe (credit card and other methods), and a confirmation email follows the purchase. The operator can change the prices, the starting balance and what the check of a whole Probeprüfung costs (20 tokens by default; a run keeps the price it started at), and the prices are shown publicly on the pricing page.
 
 Status today: buying tokens is open to all learners (the live state of the flag is kept in the [RUNBOOK](RUNBOOK.md#settings-that-live-only-in-dashboards)).
 

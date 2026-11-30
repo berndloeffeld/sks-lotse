@@ -5,14 +5,16 @@ from datetime import timedelta
 import pytest
 
 from app.core.config import settings
+from app.domain import pricing as pricing_domain
 from app.models.exam_attempt import ExamAttempt
 from app.models.lotse_check_log import LotseCheckLog
 from app.services import exam as exam_service
 from app.services import exam_check
+from app.services import pricing as pricing_service
 from app.services.grader import GradedAnswer, GradeResult, GradingUnavailable
 from tests.test_exams import _answer_and_submit, _seed, _start
 
-PRICE = exam_check.TOKENS_PER_EXAM_CHECK
+PRICE = pricing_domain.DEFAULT_EXAM_CHECK_TOKENS
 
 
 @pytest.fixture(autouse=True)
@@ -285,11 +287,12 @@ def test_a_sanitized_reply_bumps_the_abuse_counter(client, db_session, auth_head
 
 
 def test_refund_share_rounds_in_the_learners_favour():
-    assert exam_check.refund_for(0, 30) == 0
-    assert exam_check.refund_for(1, 30) == 1
-    assert exam_check.refund_for(3, 30) == 2
-    assert exam_check.refund_for(30, 30) == PRICE
-    assert exam_check.refund_for(0, 0) == 0
+    assert exam_check.refund_for(20, 0, 30) == 0
+    assert exam_check.refund_for(20, 1, 30) == 1
+    assert exam_check.refund_for(20, 3, 30) == 2
+    assert exam_check.refund_for(20, 30, 30) == 20
+    assert exam_check.refund_for(20, 0, 0) == 0
+    assert exam_check.refund_for(12, 5, 30) == 2
 
 
 def test_an_exam_with_nothing_to_send_costs_nothing(client, db_session, auth_headers, monkeypatch):
@@ -306,3 +309,27 @@ def test_an_exam_with_nothing_to_send_costs_nothing(client, db_session, auth_hea
     assert {q["ai_outcome"] for q in body["questions"]} == {"falsch"}
     db_session.refresh(user)
     assert user.token_balance == PRICE
+
+
+def test_the_check_costs_the_price_the_operator_set(client, db_session, auth_headers, monkeypatch):
+    _fake_grader(monkeypatch, lambda a: _result())
+    pricing_service.set_prices(db_session, signup_bonus_tokens=6, packages={}, exam_check_tokens=12)
+    user, exam = _submitted(client, db_session, auth_headers, tokens=12)
+    assert _check(client, auth_headers, exam).status_code == 202
+    db_session.refresh(user)
+    assert user.token_balance == 0
+    assert db_session.get(ExamAttempt, exam["id"]).ai_check_tokens == 12
+
+
+def test_a_run_refunds_the_price_it_was_started_at(client, db_session, auth_headers, monkeypatch):
+    # A price change while the run is out must not change what it gives back.
+    user, exam = _submitted(client, db_session, auth_headers, tokens=0)
+    attempt = db_session.get(ExamAttempt, exam["id"])
+    attempt.ai_check_status = "running"
+    attempt.ai_check_tokens = 25
+    attempt.ai_check_started_at = exam_service.now() - exam_check.STALE_AFTER - timedelta(seconds=1)
+    db_session.commit()
+    pricing_service.set_prices(db_session, signup_bonus_tokens=6, packages={}, exam_check_tokens=12)
+    _get(client, auth_headers, exam)
+    db_session.refresh(user)
+    assert user.token_balance == 25

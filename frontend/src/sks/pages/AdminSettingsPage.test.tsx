@@ -8,6 +8,7 @@ import { jsonResponse } from '../../test/fixtures'
 
 const SETTINGS = {
   signup_bonus_tokens: 6,
+  exam_check_tokens: 20,
   tokens_s: { tokens: 20, price_cents: 299 },
   tokens_m: { tokens: 50, price_cents: 599 },
   tokens_l: { tokens: 100, price_cents: 999 },
@@ -101,6 +102,39 @@ describe('AdminSettingsPage', () => {
     })
   })
 
+  it('saves a changed price for the Lotsen-Check of a whole exam', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, init?: RequestInit) =>
+      jsonResponse(init?.method === 'PUT' ? { ...SETTINGS, exam_check_tokens: 15 } : SETTINGS),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderPage()
+    const price = await screen.findByLabelText(/Lotsen-Check einer ganzen Probeprüfung/)
+    expect(price).toHaveValue(20)
+    await user.clear(price)
+    await user.type(price, '15')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+
+    expect(await screen.findByText('Gespeichert.')).toBeInTheDocument()
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')
+    expect(JSON.parse(String(put?.[1]?.body))).toEqual({ ...SETTINGS, exam_check_tokens: 15 })
+  })
+
+  it('rejects a free exam check without calling the API', async () => {
+    const user = userEvent.setup()
+    const fetchMock = vi.fn(async () => jsonResponse(SETTINGS))
+    vi.stubGlobal('fetch', fetchMock)
+
+    renderPage()
+    const price = await screen.findByLabelText(/Lotsen-Check einer ganzen Probeprüfung/)
+    await user.clear(price)
+    await user.type(price, '0')
+    await user.click(screen.getByRole('button', { name: 'Speichern' }))
+    // The field's own minimum stops the form before anything is sent.
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
   it('rejects a blank field without calling the API', async () => {
     const user = userEvent.setup()
     const fetchMock = vi.fn(async () => jsonResponse(SETTINGS))
@@ -110,7 +144,11 @@ describe('AdminSettingsPage', () => {
     const input = await screen.findByLabelText('Preis (€)', { selector: '#tokens_s-price' })
     await user.clear(input)
     await user.click(screen.getByRole('button', { name: 'Speichern' }))
-    expect(screen.getByText('Bitte bei jedem Feld eine gültige, nicht-negative Zahl eingeben.')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Bitte bei jedem Feld eine gültige, nicht-negative Zahl eingeben; der Lotsen-Check der Probeprüfung kostet mindestens 1 Token.',
+      ),
+    ).toBeInTheDocument()
     expect(fetchMock).toHaveBeenCalledTimes(1) // only the initial load
   })
 

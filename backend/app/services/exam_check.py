@@ -28,11 +28,11 @@ from app.models.lotse_check_log import LotseCheckLog
 from app.models.user import User
 from app.schemas.question import QuestionRead
 from app.services import lotse_check, token_wallet
+from app.services import pricing as pricing_service
 from app.services.grader import GradedAnswer, GradingUnavailable, TopicEntry, grade_answer, topic_entries
 
 logger = logging.getLogger(__name__)
 
-TOKENS_PER_EXAM_CHECK = token_wallet.TOKENS_PER_EXAM_CHECK
 # A run that has been "running" this long was cut off (deploy, restart): 30 answers take a few
 # minutes at most even with retries.
 STALE_AFTER = timedelta(minutes=10)
@@ -89,6 +89,7 @@ def expire_if_stale(db: Session, attempt: ExamAttempt, now: datetime) -> None:
     """A run cut off before it finished: mark it failed and give the whole price back."""
     if not is_stale(attempt, now):
         return
+    paid = attempt.ai_check_tokens or 0
     # Conditional, so a run finishing at this very moment and this read can't both settle it.
     claimed = db.execute(
         update(ExamAttempt)
@@ -97,7 +98,7 @@ def expire_if_stale(db: Session, attempt: ExamAttempt, now: datetime) -> None:
     ).rowcount  # type: ignore[attr-defined] # an UPDATE's result is a CursorResult
     db.commit()
     if claimed:
-        token_wallet.refund(db, attempt.user_id, TOKENS_PER_EXAM_CHECK)
+        token_wallet.refund(db, attempt.user_id, paid)
         logger.warning("exam-check cut off, refunded: exam=%s", attempt.id)
     db.refresh(attempt)
 
@@ -137,8 +138,12 @@ def settle_without_call(attempt: ExamAttempt) -> None:
 
 
 def start(app, db: Session, user: User, attempt: ExamAttempt, now: datetime) -> None:
-    """Claim the run and reserve its price; raises the HTTP error if it can't start."""
-    if user.token_balance < TOKENS_PER_EXAM_CHECK:
+    """Claim the run and reserve its price; raises the HTTP error if it can't start.
+
+    The price is the operator's current setting (ADR-0072); the run keeps it in `ai_check_tokens`,
+    so a price change while it runs never changes what it costs or refunds."""
+    price = pricing_service.exam_check_tokens(db)
+    if user.token_balance < price:
         raise HTTPException(status_code=402, detail="Not enough tokens for an exam check")
     # Claimed in one conditional UPDATE, so two parallel requests can't both start (and pay for) it.
     # A failed run (fully refunded) may be started again.
@@ -149,9 +154,7 @@ def start(app, db: Session, user: User, attempt: ExamAttempt, now: datetime) -> 
             ExamAttempt.graded_at.is_(None),
             or_(ExamAttempt.ai_check_status.is_(None), ExamAttempt.ai_check_status == STATUS_FAILED),
         )
-        .values(
-            ai_check_status=STATUS_RUNNING, ai_check_started_at=now, ai_check_tokens=TOKENS_PER_EXAM_CHECK
-        )
+        .values(ai_check_status=STATUS_RUNNING, ai_check_started_at=now, ai_check_tokens=price)
     ).rowcount  # type: ignore[attr-defined] # an UPDATE's result is a CursorResult
     if not claimed:
         db.rollback()
@@ -163,7 +166,7 @@ def start(app, db: Session, user: User, attempt: ExamAttempt, now: datetime) -> 
         db.rollback()
         raise
     db.commit()
-    if token_wallet.reserve(db, user.id, TOKENS_PER_EXAM_CHECK) is None:
+    if token_wallet.reserve(db, user.id, price) is None:
         run_caps.give_back(app, user.id)
         _set_status(db, attempt.id, STATUS_FAILED, tokens=0)
         raise HTTPException(status_code=402, detail="Not enough tokens for an exam check")
@@ -194,11 +197,11 @@ def grade_with_retries(item: CheckItem) -> ItemResult:
     return ItemResult(item.position, None)
 
 
-def refund_for(failed: int, checked: int) -> int:
-    """The share of the price for the answers the run couldn't check, rounded in the learner's favour."""
+def refund_for(price: int, failed: int, checked: int) -> int:
+    """The share of `price` for the answers the run couldn't check, rounded in the learner's favour."""
     if checked == 0 or failed == 0:
         return 0
-    return min(TOKENS_PER_EXAM_CHECK, math.ceil(TOKENS_PER_EXAM_CHECK * failed / checked))
+    return min(price, math.ceil(price * failed / checked))
 
 
 def store_results(attempt: ExamAttempt, results: Sequence[ItemResult]) -> int:
@@ -229,6 +232,7 @@ def run(session_factory: sessionmaker[Session], attempt_id: int, items: Sequence
         if attempt is None or attempt.ai_check_status != STATUS_RUNNING:
             # Deleted meanwhile, or already given up on as stale (and refunded) — nothing to settle.
             return
+        price = attempt.ai_check_tokens or 0
         if items and failed == len(items):
             attempt.ai_check_status = STATUS_FAILED
             attempt.ai_check_tokens = 0
@@ -236,14 +240,14 @@ def run(session_factory: sessionmaker[Session], attempt_id: int, items: Sequence
                 question.ai_outcome = question.ai_sicher = question.ai_feedback = None
                 question.ai_richtig_genannt = question.ai_fehlt = None
             db.commit()
-            token_wallet.refund(db, attempt.user_id, TOKENS_PER_EXAM_CHECK)
+            token_wallet.refund(db, attempt.user_id, price)
             logger.warning("exam-check failed for every answer, refunded: exam=%s", attempt_id)
             return
         sanitized = store_results(attempt, results)
         # Nothing for the LLM (every answer empty, too long or sketch-only): the run cost nothing.
-        refund = refund_for(failed, len(items)) if items else TOKENS_PER_EXAM_CHECK
+        refund = refund_for(price, failed, len(items)) if items else price
         attempt.ai_check_status = STATUS_DONE
-        attempt.ai_check_tokens = TOKENS_PER_EXAM_CHECK - refund
+        attempt.ai_check_tokens = price - refund
         if attempt.ai_check_tokens:
             db.add(LotseCheckLog(kind="exam", tokens=attempt.ai_check_tokens))
         db.commit()

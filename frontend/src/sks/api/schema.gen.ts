@@ -313,6 +313,8 @@ export interface components {
         AdminSettings: {
             /** Signup Bonus Tokens */
             signup_bonus_tokens: number;
+            /** Exam Check Tokens */
+            exam_check_tokens?: number | null;
             tokens_s: components["schemas"]["TokenPackageSettings"];
             tokens_m: components["schemas"]["TokenPackageSettings"];
             tokens_l: components["schemas"]["TokenPackageSettings"];

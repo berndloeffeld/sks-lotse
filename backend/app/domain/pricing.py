@@ -12,6 +12,10 @@ from dataclasses import dataclass
 SIGNUP_BONUS_TOKENS_KEY = "signup_bonus_tokens"
 DEFAULT_SIGNUP_BONUS_TOKENS = 6
 
+# The Lotsen-Check of a whole submitted exam (ADR-0072): fewer than 30 single checks would cost.
+EXAM_CHECK_TOKENS_KEY = "exam_check_tokens"
+DEFAULT_EXAM_CHECK_TOKENS = 20
+
 
 @dataclass(frozen=True)
 class TokenPackage:
