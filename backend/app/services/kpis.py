@@ -204,6 +204,7 @@ def _monetization(db: Session, now: datetime) -> MonetizationKpis:
     return MonetizationKpis(
         lotse_checks_catalog_24h=checks("catalog"),
         lotse_checks_chart_24h=checks("chart"),
+        lotse_checks_exam_24h=checks("exam"),
         tokens_spent_24h=tokens_spent(now - day),
         tokens_spent_7d=tokens_spent(now - week),
         purchases_24h=purchases_24h,
@@ -250,6 +251,7 @@ def daily_series(db: Session, now: datetime, days: int) -> list[DailyKpis]:
         "ratings": _daily(db, QuestionGradingLog.graded_at, since, now),
         "lotse_checks_catalog": _daily(db, checked, since, now, LotseCheckLog.kind == "catalog"),
         "lotse_checks_chart": _daily(db, checked, since, now, LotseCheckLog.kind == "chart"),
+        "lotse_checks_exam": _daily(db, checked, since, now, LotseCheckLog.kind == "exam"),
         "tokens_spent": _daily(db, checked, since, now, value=LotseCheckLog.tokens),
         "purchases": _daily(db, Purchase.created_at, since, now, stripe),
         "revenue_cents": _daily(db, Purchase.created_at, since, now, stripe, value=Purchase.amount_eur_cents),
@@ -335,8 +337,8 @@ def format_report(report: KpiReport) -> str:
         f"{learn.chart_attempts_started_24h} / {learn.chart_attempts_completed_24h}",
         "",
         "LOTSEN-CHECK UND UMSATZ",
-        "Lotsen-Checks 24 h Katalog / Kartenaufgabe: "
-        f"{m.lotse_checks_catalog_24h} / {m.lotse_checks_chart_24h}",
+        "Lotsen-Checks 24 h Katalog / Kartenaufgabe / Probeprüfung: "
+        f"{m.lotse_checks_catalog_24h} / {m.lotse_checks_chart_24h} / {m.lotse_checks_exam_24h}",
         f"Verbrauchte Tokens 24 h / 7 Tage: {m.tokens_spent_24h} / {m.tokens_spent_7d}",
         f"Käufe 24 h / 7 Tage: {m.purchases_24h} / {m.purchases_7d}",
         f"Umsatz 24 h / 7 Tage: {_eur(m.revenue_cents_24h)} / {_eur(m.revenue_cents_7d)}",

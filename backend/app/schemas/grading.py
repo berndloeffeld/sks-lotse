@@ -18,6 +18,8 @@ class AiGradeRequest(BaseModel):
 class AiGradeRead(BaseModel):
     # A plain str, not the GradingOutcome Literal — see GradingOutcomeField in app/schemas/progress.py.
     outcome: str
+    # False when the Lotse itself isn't sure of that outcome: the learner should look closely.
+    sicher: bool
     feedback: str
     # Checklist for teilweise_richtig/falsch; empty for richtig.
     richtig_genannt: list[str]

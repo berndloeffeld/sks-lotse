@@ -20,6 +20,11 @@ export function examQuestion(position: number, overrides: Partial<ExamQuestion> 
     derivation: [],
     outcome: null,
     points: null,
+    ai_outcome: null,
+    ai_sicher: null,
+    ai_feedback: null,
+    ai_richtig_genannt: [],
+    ai_fehlt: [],
     ...overrides,
   }
 }
@@ -42,6 +47,7 @@ export function makeExam(overrides: Partial<Exam> = {}): Exam {
     max_points: 60,
     result: null,
     group_scores: null,
+    ai_check_status: null,
     questions: [examQuestion(1), examQuestion(2, { subject_group: 'wetterkunde' })],
     ...overrides,
   }

@@ -175,12 +175,18 @@ def read_exam(db: Session, attempt: ExamAttempt) -> ExamRead:
                 derivation=derivation_for(source.subject, source.number) if source and revealed else [],
                 outcome=eq.outcome,
                 points=points(eq),
+                ai_outcome=eq.ai_outcome,
+                ai_sicher=eq.ai_sicher,
+                ai_feedback=eq.ai_feedback,
+                ai_richtig_genannt=eq.ai_richtig_genannt or [],
+                ai_fehlt=eq.ai_fehlt or [],
             )
         )
     completed = status(attempt) == "completed"
     return ExamRead(
         **summary_fields(attempt),
         deadline_at=attempt.deadline_at,
+        ai_check_status=attempt.ai_check_status,
         server_now=now(),
         group_scores=group_scores(attempt) if completed else None,
         questions=questions,

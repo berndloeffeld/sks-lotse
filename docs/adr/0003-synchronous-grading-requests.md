@@ -1,6 +1,6 @@
 # 0003. Synchronous grading requests
 
-Status: Accepted — the provider changed from OpenAI to Anthropic in [ADR-0031](0031-ai-answer-check-with-claude-haiku.md); the synchronous request/response decision stands.
+Status: Accepted — the provider changed from OpenAI to Anthropic in [ADR-0031](0031-ai-answer-check-with-claude-haiku.md); the synchronous request/response decision stands. Amended by [ADR-0072](0072-lotsen-check-for-a-whole-exam.md): the check of a whole exam runs in a background task.
 
 ## Context
 

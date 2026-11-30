@@ -14,6 +14,8 @@ from app.services.user import locked_user
 TOKENS_PER_ANSWER_CHECK = 1
 # A Kartenaufgabe's check runs on a stronger model with a much longer prompt (ADR-0058).
 TOKENS_PER_CHART_CHECK = 2
+# The Lotsen-Check of a whole submitted exam (ADR-0072): 20 instead of 30 single checks.
+TOKENS_PER_EXAM_CHECK = 20
 
 
 def reserve(db: Session, user_id: int, amount: int = TOKENS_PER_ANSWER_CHECK) -> int | None:

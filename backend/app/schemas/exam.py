@@ -2,6 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field
 
+from app.domain.exam import QUESTION_COUNT
 from app.schemas.derivation import DerivationBlock
 from app.schemas.progress import GradingOutcomeField
 from app.schemas.question import QuestionImage
@@ -16,6 +17,12 @@ class ExamAnswerUpdate(BaseModel):
 
 class ExamGradeUpdate(BaseModel):
     outcome: GradingOutcomeField
+
+
+class ExamAcceptSuggestions(BaseModel):
+    """The positions whose Lotsen-Check suggestion the learner takes over as their grade (ADR-0072)."""
+
+    positions: list[int] = Field(min_length=1, max_length=QUESTION_COUNT)
 
 
 class ExamQuestionRead(BaseModel):
@@ -36,6 +43,13 @@ class ExamQuestionRead(BaseModel):
     derivation: list[DerivationBlock]
     outcome: str | None
     points: int | None
+    # The Lotsen-Check's suggestion once the whole exam was checked (ADR-0072); None when it wasn't
+    # or this answer couldn't be checked. `ai_sicher` False: the Lotse itself isn't sure.
+    ai_outcome: str | None
+    ai_sicher: bool | None
+    ai_feedback: str | None
+    ai_richtig_genannt: list[str]
+    ai_fehlt: list[str]
 
 
 class ExamGroupScore(BaseModel):
@@ -63,6 +77,8 @@ class ExamSummary(BaseModel):
 
 class ExamRead(ExamSummary):
     deadline_at: datetime
+    # The Lotsen-Check of the whole exam (ADR-0072): None = not run, else running / done / failed.
+    ai_check_status: str | None
     # Lets the client correct for a wrong device clock when counting down.
     server_now: datetime
     group_scores: list[ExamGroupScore] | None

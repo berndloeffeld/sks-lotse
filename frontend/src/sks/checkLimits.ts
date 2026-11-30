@@ -8,6 +8,7 @@ import { createLazyExport } from './lazyExport'
 export interface CheckLimits {
   catalogCheckTokens: number
   chartCheckTokens: number
+  examCheckTokens: number
   maxAnswerChars: number
   signupBonusTokens: number | null
 }
@@ -15,6 +16,7 @@ export interface CheckLimits {
 export const DEFAULT_CHECK_LIMITS: CheckLimits = {
   catalogCheckTokens: 1,
   chartCheckTokens: 2,
+  examCheckTokens: 20,
   maxAnswerChars: 1000,
   signupBonusTokens: null,
 }
@@ -23,6 +25,7 @@ export function toCheckLimits(pricing: PublicPricing): CheckLimits {
   return {
     catalogCheckTokens: pricing.catalog_check_tokens,
     chartCheckTokens: pricing.chart_check_tokens,
+    examCheckTokens: pricing.exam_check_tokens,
     maxAnswerChars: pricing.check_max_answer_chars,
     signupBonusTokens: pricing.signup_bonus_tokens,
   }

@@ -9,6 +9,9 @@ export function lotseErrorMessage(error: unknown): string {
   if (error instanceof ApiError && error.status === 422) {
     return 'Diese Antwort kann der Lotse nicht prüfen. Bewerte dich bitte selbst.'
   }
+  if (error instanceof ApiError && error.status === 409) {
+    return 'Diese Prüfung hat der Lotse schon geprüft.'
+  }
   if (error instanceof ApiError && error.status === 402) {
     return 'Deine Tokens sind aufgebraucht. Bewerte dich bitte selbst.'
   }

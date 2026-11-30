@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import (
+    JSON,
     Boolean,
     DateTime,
     ForeignKey,
@@ -53,6 +54,11 @@ class ExamAttempt(Base):
     counts_for_progress: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=True, server_default=true()
     )
+    # The Lotsen-Check of the whole exam (ADR-0072): NULL = never run, else "running" / "done" /
+    # "failed". `ai_check_tokens` is what it cost after refunds for questions it couldn't check.
+    ai_check_status: Mapped[str | None] = mapped_column(String(16))
+    ai_check_started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    ai_check_tokens: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     questions: Mapped[list["ExamAttemptQuestion"]] = relationship(
@@ -77,3 +83,10 @@ class ExamAttemptQuestion(Base):
     subject_group: Mapped[str] = mapped_column(String(32), nullable=False)
     answer_text: Mapped[str | None] = mapped_column(Text)
     outcome: Mapped[str | None] = mapped_column(String(32))
+    # The Lotsen-Check's suggestion for this answer (ADR-0072), only ever a suggestion: `outcome`
+    # stays the learner's. NULL when the exam wasn't checked or this answer couldn't be.
+    ai_outcome: Mapped[str | None] = mapped_column(String(32))
+    ai_sicher: Mapped[bool | None] = mapped_column(Boolean)
+    ai_feedback: Mapped[str | None] = mapped_column(Text)
+    ai_richtig_genannt: Mapped[list[str] | None] = mapped_column(JSON)
+    ai_fehlt: Mapped[list[str] | None] = mapped_column(JSON)

@@ -1,19 +1,28 @@
 from datetime import timedelta
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
-from app.core.database import get_db
+from app.core.database import get_db, get_session_factory
 from app.core.jwt import get_current_user
 from app.domain.exam import EXAM_DURATION_MINUTES, QUESTION_COUNT, compose_exam
 from app.domain.exam_variant import subjects_for_variant
 from app.models.exam_attempt import ExamAttempt, ExamAttemptQuestion
 from app.models.question import Question
 from app.models.user import User
-from app.schemas.exam import ExamAnswerUpdate, ExamGradeUpdate, ExamRead, ExamStats, ExamSummary
+from app.schemas.exam import (
+    ExamAcceptSuggestions,
+    ExamAnswerUpdate,
+    ExamGradeUpdate,
+    ExamRead,
+    ExamStats,
+    ExamSummary,
+)
 from app.services import exam as exam_service
+from app.services import exam_check
+from app.services.catalog import catalog
 from app.services.progress import record_exam_gradings
 
 router = APIRouter(prefix="/exams", tags=["exams"], dependencies=[Depends(get_current_user)])
@@ -25,6 +34,7 @@ def _get_attempt(db: Session, user: User, exam_id: int) -> ExamAttempt:
     if attempt is None or attempt.user_id != user.id:
         raise HTTPException(status_code=404, detail="Exam not found")
     exam_service.expire_if_due(db, attempt)
+    exam_check.expire_if_stale(db, attempt, exam_service.now())
     return attempt
 
 
@@ -130,6 +140,24 @@ def _record_gradings(db: Session, user: User, attempt: ExamAttempt) -> None:
     record_exam_gradings(db, user.id, gradings, exam_service.now())
 
 
+def _require_grading(attempt: ExamAttempt) -> None:
+    status = exam_service.status(attempt)
+    if status == "in_progress":
+        raise HTTPException(status_code=409, detail="Submit the exam before grading it")
+    if status == "completed":
+        raise HTTPException(status_code=409, detail="The self-assessment is already complete")
+
+
+def _finalize_if_complete(db: Session, user: User, attempt: ExamAttempt) -> None:
+    """Commit the grades; once every question has one, close the self-assessment."""
+    finalized = all(q.outcome is not None for q in attempt.questions)
+    if finalized:
+        attempt.graded_at = exam_service.now()
+    db.commit()
+    if finalized:
+        _record_gradings(db, user, attempt)
+
+
 @router.put("/{exam_id}/questions/{position}/grade", response_model=ExamRead)
 def grade_question(
     exam_id: int,
@@ -140,18 +168,44 @@ def grade_question(
 ):
     attempt = _get_attempt(db, current_user, exam_id)
     question = _get_question(attempt, position)
-    status = exam_service.status(attempt)
-    if status == "in_progress":
-        raise HTTPException(status_code=409, detail="Submit the exam before grading it")
-    if status == "completed":
-        raise HTTPException(status_code=409, detail="The self-assessment is already complete")
+    _require_grading(attempt)
     question.outcome = body.outcome
-    finalized = all(q.outcome is not None for q in attempt.questions)
-    if finalized:
-        attempt.graded_at = exam_service.now()
-    db.commit()
-    if finalized:
-        _record_gradings(db, current_user, attempt)
+    _finalize_if_complete(db, current_user, attempt)
+    return exam_service.read_exam(db, attempt)
+
+
+@router.post("/{exam_id}/ai-check", response_model=ExamRead, status_code=202)
+def start_ai_check(
+    request: Request,
+    exam_id: int,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    session_factory: sessionmaker[Session] = Depends(get_session_factory),
+    current_user: User = Depends(get_current_user),
+):
+    """Have the Lotse check every answer of the submitted exam (ADR-0072, 20 tokens). Runs in the
+    background; the exam's `ai_check_status` says when the suggestions are there."""
+    attempt = _get_attempt(db, current_user, exam_id)
+    _require_grading(attempt)
+    exam_check.start(request.app, db, current_user, attempt, exam_service.now())
+    items = exam_check.check_items(attempt, catalog(request, db))
+    background_tasks.add_task(exam_check.run, session_factory, attempt.id, items)
+    return exam_service.read_exam(db, attempt)
+
+
+@router.put("/{exam_id}/grades/accept-suggestions", response_model=ExamRead)
+def accept_suggestions(
+    exam_id: int,
+    body: ExamAcceptSuggestions,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Take the Lotsen-Check's suggestions over as the grades of the named questions — the
+    learner's confirmed step for the answers they didn't review one by one (ADR-0072)."""
+    attempt = _get_attempt(db, current_user, exam_id)
+    _require_grading(attempt)
+    exam_check.accept_suggestions(attempt, body.positions)
+    _finalize_if_complete(db, current_user, attempt)
     return exam_service.read_exam(db, attempt)
 
 

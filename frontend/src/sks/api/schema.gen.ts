@@ -133,6 +133,12 @@ export interface components {
             timed_out: boolean;
             /** Counts For Progress */
             counts_for_progress: boolean;
+            /** Ai Check Status */
+            ai_check_status: string | null;
+            /** Ai Check Started At */
+            ai_check_started_at: string | null;
+            /** Ai Check Tokens */
+            ai_check_tokens: number | null;
             /**
              * Created At
              * Format: date-time
@@ -155,6 +161,16 @@ export interface components {
             answer_text: string | null;
             /** Outcome */
             outcome: string | null;
+            /** Ai Outcome */
+            ai_outcome: string | null;
+            /** Ai Sicher */
+            ai_sicher: boolean | null;
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Ai Richtig Genannt */
+            ai_richtig_genannt: string[] | null;
+            /** Ai Fehlt */
+            ai_fehlt: string[] | null;
         };
         /** AdminFocusTopicExport */
         AdminFocusTopicExport: {
@@ -411,6 +427,8 @@ export interface components {
         AiGradeRead: {
             /** Outcome */
             outcome: string;
+            /** Sicher */
+            sicher: boolean;
             /** Feedback */
             feedback: string;
             /** Richtig Genannt */
@@ -661,6 +679,8 @@ export interface components {
             lotse_checks_catalog: number;
             /** Lotse Checks Chart */
             lotse_checks_chart: number;
+            /** Lotse Checks Exam */
+            lotse_checks_exam: number;
             /** Tokens Spent */
             tokens_spent: number;
             /** Purchases */
@@ -744,6 +764,14 @@ export interface components {
             /** Ratings Per Active User 24H */
             ratings_per_active_user_24h: number | null;
         };
+        /**
+         * ExamAcceptSuggestions
+         * @description The positions whose Lotsen-Check suggestion the learner takes over as their grade (ADR-0072).
+         */
+        ExamAcceptSuggestions: {
+            /** Positions */
+            positions: number[];
+        };
         /** ExamAnswerUpdate */
         ExamAnswerUpdate: {
             /** Answer Text */
@@ -791,6 +819,16 @@ export interface components {
             outcome: string | null;
             /** Points */
             points: number | null;
+            /** Ai Outcome */
+            ai_outcome: string | null;
+            /** Ai Sicher */
+            ai_sicher: boolean | null;
+            /** Ai Feedback */
+            ai_feedback: string | null;
+            /** Ai Richtig Genannt */
+            ai_richtig_genannt: string[];
+            /** Ai Fehlt */
+            ai_fehlt: string[];
         };
         /** ExamRead */
         ExamRead: {
@@ -826,6 +864,8 @@ export interface components {
              * Format: date-time
              */
             deadline_at: string;
+            /** Ai Check Status */
+            ai_check_status: string | null;
             /**
              * Server Now
              * Format: date-time
@@ -927,6 +967,8 @@ export interface components {
             lotse_checks_catalog_24h: number;
             /** Lotse Checks Chart 24H */
             lotse_checks_chart_24h: number;
+            /** Lotse Checks Exam 24H */
+            lotse_checks_exam_24h: number;
             /** Tokens Spent 24H */
             tokens_spent_24h: number;
             /** Tokens Spent 7D */
@@ -986,6 +1028,8 @@ export interface components {
             catalog_check_tokens: number;
             /** Chart Check Tokens */
             chart_check_tokens: number;
+            /** Exam Check Tokens */
+            exam_check_tokens: number;
             /** Check Max Answer Chars */
             check_max_answer_chars: number;
         };
