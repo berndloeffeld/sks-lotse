@@ -1,6 +1,6 @@
 # 0029. Exam simulation
 
-Status: Accepted — the "separate from the Lernstand" bullet is superseded by [ADR-0037](0037-exam-richtig-answers-feed-the-lernstand.md), and that in turn by [ADR-0061](0061-learner-chooses-whether-an-exam-counts.md) (the learner chooses).
+Status: Accepted — the "separate from the Lernstand" bullet is superseded by [ADR-0037](0037-exam-richtig-answers-feed-the-lernstand.md), and that in turn by [ADR-0061](0061-learner-chooses-whether-an-exam-counts.md) (the learner chooses). Amended by [ADR-0072](0072-lotsen-check-for-a-whole-exam.md): the self-assessment can start from the Lotsen-Check's suggestions for the whole exam.
 
 ## Context
 

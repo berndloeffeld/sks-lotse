@@ -66,6 +66,7 @@ def ai_grade_answer(
     )
     return AiGradeRead(
         outcome=result.outcome,
+        sicher=result.sicher,
         feedback=result.feedback,
         richtig_genannt=result.richtig_genannt,
         fehlt=result.fehlt,

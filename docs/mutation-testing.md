@@ -88,5 +88,5 @@ cd frontend && npm ci                                   # once
   tests by name with a space-joined path, Vitest 5 joins with ` > `, so no test runs and *every* mutant "survives"
   ([stryker-js#6210](https://github.com/stryker-mutator/stryker-js/issues/6210)), while Stryker still exits 0. Hence Vitest
   and `@vitest/coverage-v8` are pinned to 4.1.11 ([ADR-0035](adr/0035-vitest-pinned-to-4x-for-stryker.md)), Dependabot ignores
-  their major bumps, and `gate` fails when a surviving mutant ran zero tests. Symptoms of the broken runner: a score under
+  their major bumps (and those of `@testing-library/jest-dom`, whose 8.x needs Vitest 5 as a peer), and `gate` fails when a surviving mutant ran zero tests. Symptoms of the broken runner: a score under
   ~20% and "Ran 0.00 tests per mutant on average" — that means the runner, not the tests.

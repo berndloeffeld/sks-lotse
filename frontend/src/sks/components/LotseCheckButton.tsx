@@ -31,6 +31,8 @@ interface LotseCheckButtonProps {
   // Why the check can't run yet although the account could pay for it (no answer, too long, …).
   blockedHint: string | null
   onCheck: () => void
+  // The button's title; a single answer by default.
+  label?: string
   buttonRef?: Ref<HTMLButtonElement>
   onButtonKeyDown?: (event: KeyboardEvent<HTMLButtonElement>) => void
 }
@@ -47,6 +49,7 @@ export function LotseCheckButton({
   isChecking,
   blockedHint,
   onCheck,
+  label = 'Antwort vom Lotsen bewerten lassen',
   buttonRef,
   onButtonKeyDown,
 }: LotseCheckButtonProps) {
@@ -87,7 +90,7 @@ export function LotseCheckButton({
       >
         <HelmIcon className="size-6 shrink-0 text-accent" />
         <span className="flex flex-col">
-          <span className="font-mono text-sm tracking-wide uppercase">Antwort vom Lotsen bewerten lassen</span>
+          <span className="font-mono text-sm tracking-wide uppercase">{label}</span>
           <span className="text-xs text-ink-soft">{canPay ? hint : cannotPay}</span>
         </span>
         <Ribbon />

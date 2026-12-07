@@ -46,6 +46,7 @@ A trial run of the theory exam's **Fragebogen**:
 - 90 minutes with a countdown. The server enforces the time, so reloading or a wrong device clock doesn't help. Answers are saved continuously.
 - No tips. Model answers are only shown after submission.
 - Afterwards the learner grades themselves question by question (Richtig 2 points, Teilweise 1, Falsch 0) and gets a result.
+- Instead, before grading, the learner can have the **Lotse check the whole exam** for **20 tokens** (with an account). It checks every answer at once (a minute or two; the page can be left meanwhile) and says per answer whether it is sure. The learner then grades one by one only the answers the Lotse did **not** find right for sure (wrong, partly right, unsure, or not checkable), with its suggestion preselected; the answers it found right for sure are listed and taken over as "Richtig" with one click, each one can still be graded by hand. An empty answer counts as wrong without a call; an answer over 1,000 characters is left to the learner. Answers the Lotse couldn't check for technical reasons are refunded pro rata (rounded in the learner's favour), a run that fails completely in full. Once per exam, at most 3 a day. The suggestion stays with the exam and is shown in its result.
 - History and statistics in the profile: number of attempts, pass rate, average, best result, latest attempts, share per subject.
 - By default the self-assessment counts towards the learning status like a practice grading, "Teilweise" and "Falsch" included. A checkbox before the start switches that off (remembered for the next exam), for a pure rehearsal that changes nothing.
 - Not included: the **Kartenaufgabe** (navigation on the practice chart) — see the next section.
@@ -70,9 +71,9 @@ Status today: **open to everyone, guests included** (`CHART_EXERCISES=on` since 
 
 ## Lotsen-Check (AI assessment)
 
-Learners can have their own answer checked by the "Lotse". An AI (Claude by Anthropic) compares it with the model answer and **suggests a grade with a short explanation**. For a partly right or wrong answer it adds a checklist: what the learner already named (✓) and what is still missing or contradicts the model answer (✗), at most four points each. A right answer gets only a short confirmation. Something the learner adds beyond the question is judged against the catalog: if the official answers of the same topic confirm it, it costs nothing; if it contradicts them, it counts against the answer. The decision always stays with the learner.
+Learners can have their own answer checked by the "Lotse". An AI (Claude by Anthropic) compares it with the model answer and **suggests a grade with a short explanation**, and says when it isn't sure of it. For a partly right or wrong answer it adds a checklist: what the learner already named (✓) and what is still missing or contradicts the model answer (✗), at most four points each. A right answer gets only a short confirmation. Something the learner adds beyond the question is judged against the catalog: if the official answers of the same topic confirm it, it costs nothing; if it contradicts them, it counts against the answer. The decision always stays with the learner.
 
-- Costs **1 token** per catalog question, **2 tokens** per Kartenaufgabe task (a stronger model that recomputes the learner's numbers; see above). The price is shown on the button. New accounts get a starting balance: the landing page names it under its hero sign-up button (not the login form, which returning learners use too), the welcome dialog at the first login again; more tokens are available in packages.
+- Costs **1 token** per catalog question, **2 tokens** per Kartenaufgabe task (a stronger model that recomputes the learner's numbers; see above), **20 tokens** for a whole Probeprüfung (30 answers; see there). The price is shown on the button. New accounts get a starting balance: the landing page names it under its hero sign-up button (not the login form, which returning learners use too), the welcome dialog at the first login again; more tokens are available in packages.
 - Only the question, the model answer and the learner's answer (at most 1,000 characters) are sent, plus the official questions and answers of the same topic, nothing personal. For a Kartenaufgabe, instead of the topic, the official derivation and the learner's answers to the earlier tasks of the same run, so follow-on errors are recognised. Processing happens at Anthropic in the USA, under a data processing agreement.
 - Abuse protection: at most 2 checks per question and day, an hourly limit, protection against injected instructions. If a check fails technically, the token is refunded; a check turned away by the hourly limit or for lack of tokens doesn't count towards the per-question limit.
 - If the AI is unavailable, learning continues as normal; only the check is missing.
@@ -81,13 +82,12 @@ Learners can have their own answer checked by the "Lotse". An AI (Claude by Anth
 
 One add-on, and no advertising:
 - **Free for good** is the basic function the AGB name (section 4): practising questions, the official answers and the learning status. The Kartenaufgaben and the Probeprüfung are free today as well; the pricing page says it the same way ("derzeit").
-- **Tokens for the Lotsen-Check** in four packages (starting prices: S 20 tokens 2.99 €, M 50 tokens 5.99 €, L 100 tokens 9.99 €, XL 200 tokens 16.99 €), with a free starting balance for new accounts (10 tokens at the moment). Payment via Stripe (credit card and other methods), and a confirmation email follows the purchase. The operator can change the prices and the starting balance, and the prices are shown publicly on the pricing page.
+- **Tokens for the Lotsen-Check** in four packages (starting prices: S 20 tokens 2.99 €, M 50 tokens 5.99 €, L 100 tokens 9.99 €, XL 200 tokens 16.99 €), with a free starting balance for new accounts (10 tokens at the moment). Payment via Stripe (credit card and other methods), and a confirmation email follows the purchase. The operator can change the prices, the starting balance and what the check of a whole Probeprüfung costs (20 tokens by default; a run keeps the price it started at), and the prices are shown publicly on the pricing page.
 
 Status today: buying tokens is open to all learners (the live state of the flag is kept in the [RUNBOOK](RUNBOOK.md#settings-that-live-only-in-dashboards)).
 
 ## Feedback and quality
 
-- **Report a question:** under every question a fault can be reported (question text, answer text, typo, missing image, other). The operator sees the most reported questions in the daily report.
 - **Feedback** via the email link "Kontakt" in the footer.
 
 ## Navigation

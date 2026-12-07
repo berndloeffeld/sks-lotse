@@ -42,6 +42,36 @@ function PointList({ title, mark, points }: { title: string; mark: string; point
   )
 }
 
+interface LotseSuggestionProps {
+  outcome: GradingOutcome
+  // False when the Lotse itself isn't sure; undefined from an older backend.
+  sicher?: boolean | null
+  feedback: string | null
+  richtigGenannt: string[] | undefined
+  fehlt: string[] | undefined
+  // What the learner does with it, under the box.
+  footer: string
+}
+
+// One Lotsen-Check suggestion: the grade, the feedback and the checklist. Shared by the single
+// check and the check of a whole exam (ADR-0072), whose suggestions come stored with the exam.
+export function LotseSuggestion({ outcome, sicher, feedback, richtigGenannt, fehlt, footer }: LotseSuggestionProps) {
+  return (
+    <section role="status" className="flex flex-col gap-1 rounded-tile border-l-4 border-accent bg-surface px-3 py-2">
+      <h3 className="font-mono text-xs tracking-wide text-accent-strong uppercase">
+        Lotsen-Vorschlag: {OUTCOME_LABELS[outcome]}
+      </h3>
+      {sicher === false ? (
+        <p className="text-sm font-medium text-ink">Der Lotse ist sich hier unsicher – schau genau hin.</p>
+      ) : null}
+      {feedback ? <p className="text-sm text-ink-soft">{feedback}</p> : null}
+      <PointList title="Das hast du genannt" mark="✓" points={richtigGenannt} />
+      <PointList title="Das fehlt noch" mark="✗" points={fehlt} />
+      <p className="mt-2 text-xs text-ink-soft">{footer}</p>
+    </section>
+  )
+}
+
 // The Lotsen-Check of a catalog question (ADR-0031, ADR-0043, ADR-0044): the fourth choice under
 // the grade radios. A stateless LLM check of the written answer that only *suggests* a grade, 1
 // token each — the token balance is the sole spending control. The learner who is sure just
@@ -80,20 +110,14 @@ export function AiAnswerCheck({
   return (
     <div className="flex flex-col gap-3">
       {result ? (
-        <section
-          role="status"
-          className="flex flex-col gap-1 rounded-tile border-l-4 border-accent bg-surface px-3 py-2"
-        >
-          <h3 className="font-mono text-xs tracking-wide text-accent-strong uppercase">
-            Lotsen-Vorschlag: {OUTCOME_LABELS[result.outcome]}
-          </h3>
-          <p className="text-sm text-ink-soft">{result.feedback}</p>
-          <PointList title="Das hast du genannt" mark="✓" points={result.richtig_genannt} />
-          <PointList title="Das fehlt noch" mark="✗" points={result.fehlt} />
-          <p className="mt-2 text-xs text-ink-soft">
-            Nur ein Vorschlag – du bestätigst die Bewertung selbst (Enter übernimmt ihn).
-          </p>
-        </section>
+        <LotseSuggestion
+          outcome={result.outcome}
+          sicher={result.sicher}
+          feedback={result.feedback}
+          richtigGenannt={result.richtig_genannt}
+          fehlt={result.fehlt}
+          footer="Nur ein Vorschlag – du bestätigst die Bewertung selbst (Enter übernimmt ihn)."
+        />
       ) : (
         <LotseCheckButton
           noticeId={`ai-check-notice-${questionId}`}

@@ -13,7 +13,6 @@ from app.models.purchase import Purchase
 from app.models.question import Question
 from app.models.question_grading_log import QuestionGradingLog
 from app.models.question_progress import QuestionProgress
-from app.models.question_report import QuestionReport
 from app.models.user import User
 from app.schemas.kpis import (
     AdminDashboard,
@@ -24,12 +23,9 @@ from app.schemas.kpis import (
     LearningKpis,
     MonetizationKpis,
     QualityKpis,
-    ReportedQuestion,
     SubjectLearned,
 )
 from app.services import exam as exam_service
-
-TOP_REPORTED_LIMIT = 5
 
 
 def _ratio(numerator: int, denominator: int) -> float | None:
@@ -169,22 +165,7 @@ def _learning(db: Session, now: datetime) -> LearningKpis:
 
 
 def _quality(db: Session, now: datetime) -> QualityKpis:
-    top = db.execute(
-        select(Question.subject, Question.number, func.count().label("reports"))
-        .join(QuestionReport, QuestionReport.question_id == Question.id)
-        .where(QuestionReport.created_at >= now - timedelta(days=7))
-        .group_by(Question.subject, Question.number)
-        .order_by(func.count().desc(), Question.subject, Question.number)
-        .limit(TOP_REPORTED_LIMIT)
-    ).all()
     return QualityKpis(
-        reports_24h=db.execute(
-            select(func.count())
-            .select_from(QuestionReport)
-            .where(QuestionReport.created_at >= now - timedelta(days=1))
-        ).scalar_one(),
-        reports_total=db.execute(select(func.count()).select_from(QuestionReport)).scalar_one(),
-        top_reported_7d=[ReportedQuestion(subject=s, number=n, reports=r) for s, n, r in top],
         ai_flags_24h=db.execute(
             select(func.count())
             .select_from(User)
@@ -223,6 +204,7 @@ def _monetization(db: Session, now: datetime) -> MonetizationKpis:
     return MonetizationKpis(
         lotse_checks_catalog_24h=checks("catalog"),
         lotse_checks_chart_24h=checks("chart"),
+        lotse_checks_exam_24h=checks("exam"),
         tokens_spent_24h=tokens_spent(now - day),
         tokens_spent_7d=tokens_spent(now - week),
         purchases_24h=purchases_24h,
@@ -269,6 +251,7 @@ def daily_series(db: Session, now: datetime, days: int) -> list[DailyKpis]:
         "ratings": _daily(db, QuestionGradingLog.graded_at, since, now),
         "lotse_checks_catalog": _daily(db, checked, since, now, LotseCheckLog.kind == "catalog"),
         "lotse_checks_chart": _daily(db, checked, since, now, LotseCheckLog.kind == "chart"),
+        "lotse_checks_exam": _daily(db, checked, since, now, LotseCheckLog.kind == "exam"),
         "tokens_spent": _daily(db, checked, since, now, value=LotseCheckLog.tokens),
         "purchases": _daily(db, Purchase.created_at, since, now, stripe),
         "revenue_cents": _daily(db, Purchase.created_at, since, now, stripe, value=Purchase.amount_eur_cents),
@@ -325,7 +308,6 @@ def format_report(report: KpiReport) -> str:
         report.monetization,
     )
     subjects = ", ".join(f"{item.subject} {item.learned_questions}" for item in learn.learned_by_subject)
-    top = [f"  - {r.subject} Nr. {r.number}: {r.reports}x" for r in q.top_reported_7d]
     lines = [
         f"SKS Lotse - Tagesreport {report.generated_at:%d.%m.%Y}",
         "",
@@ -355,16 +337,13 @@ def format_report(report: KpiReport) -> str:
         f"{learn.chart_attempts_started_24h} / {learn.chart_attempts_completed_24h}",
         "",
         "LOTSEN-CHECK UND UMSATZ",
-        "Lotsen-Checks 24 h Katalog / Kartenaufgabe: "
-        f"{m.lotse_checks_catalog_24h} / {m.lotse_checks_chart_24h}",
+        "Lotsen-Checks 24 h Katalog / Kartenaufgabe / Probeprüfung: "
+        f"{m.lotse_checks_catalog_24h} / {m.lotse_checks_chart_24h} / {m.lotse_checks_exam_24h}",
         f"Verbrauchte Tokens 24 h / 7 Tage: {m.tokens_spent_24h} / {m.tokens_spent_7d}",
         f"Käufe 24 h / 7 Tage: {m.purchases_24h} / {m.purchases_7d}",
         f"Umsatz 24 h / 7 Tage: {_eur(m.revenue_cents_24h)} / {_eur(m.revenue_cents_7d)}",
         "",
         "QUALITÄT",
-        f"Fragenmeldungen 24 h / gesamt: {q.reports_24h} / {q.reports_total}",
         f"KI-Prüfung Sanitizer-Flags (24 h neu / gesamt): {q.ai_flags_24h} / {q.ai_flags_total}",
-        "Meistgemeldet (7 Tage):",
-        *(top or ["  -"]),
     ]
     return "\n".join(lines) + "\n"

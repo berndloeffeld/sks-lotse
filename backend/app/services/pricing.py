@@ -41,6 +41,10 @@ def signup_bonus_tokens(db: Session) -> int:
     )
 
 
+def exam_check_tokens(db: Session) -> int:
+    return _setting_int(db, pricing_domain.EXAM_CHECK_TOKENS_KEY, pricing_domain.DEFAULT_EXAM_CHECK_TOKENS)
+
+
 def _set(db: Session, key: str, value: int) -> None:
     row = db.get(AppSetting, key)
     if row is None:
@@ -54,9 +58,15 @@ def set_prices(
     *,
     signup_bonus_tokens: int,
     packages: dict[str, pricing_domain.TokenPackage],
+    exam_check_tokens: int | None = None,
 ) -> None:
-    """Replace every price/package setting at once (the settings page submits a full form)."""
+    """Replace every price/package setting at once (the settings page submits a full form).
+
+    `exam_check_tokens` None keeps the current value: a settings page from before it existed
+    doesn't send it (frontend and backend deploy independently)."""
     _set(db, pricing_domain.SIGNUP_BONUS_TOKENS_KEY, signup_bonus_tokens)
+    if exam_check_tokens is not None:
+        _set(db, pricing_domain.EXAM_CHECK_TOKENS_KEY, exam_check_tokens)
     for product, package in packages.items():
         price_key, amount_key = pricing_domain.package_keys(product)
         _set(db, price_key, package.price_cents)

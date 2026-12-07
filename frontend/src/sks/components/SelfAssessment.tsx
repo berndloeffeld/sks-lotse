@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom'
 import type { GradingOutcome } from '../api/types'
 import { GRADING_OUTCOMES as OUTCOMES, OUTCOME_LABELS } from '../labels'
 import { scrollBelowIntoView } from '../scroll'
-import { AiAnswerCheck } from './AiAnswerCheck'
+import { AiAnswerCheck, LotseSuggestion } from './AiAnswerCheck'
 import { ErrorMessage } from './Messages'
 import { buttonClass } from './buttonStyles'
 
@@ -22,6 +22,17 @@ interface SelfAssessmentProps {
   aiCheck: { questionId: number; answer: string; noAnswerHint?: string } | null
   // Practice lays the radios out in a row under the answers, the exam as a column.
   layout: 'row' | 'column'
+  // A suggestion the Lotse already made (the check of a whole exam, ADR-0072): shown instead of the
+  // check button and preselected, so Enter confirms it — still the learner's choice.
+  suggestion?: StoredSuggestion | null
+}
+
+export interface StoredSuggestion {
+  outcome: GradingOutcome
+  sicher: boolean | null
+  feedback: string | null
+  richtigGenannt: string[]
+  fehlt: string[]
 }
 
 // Richtig / Teilweise richtig / Falsch for one question, then "Weiter" — shared by practice and
@@ -32,8 +43,8 @@ interface SelfAssessmentProps {
 // keeps cycling through the radios and the Lotse button without selecting anything; Enter on an
 // option saves it. The view scrolls until "Weiter" clears the fold, since the answers above can
 // already fill a short viewport.
-export function SelfAssessment({ name, onSave, saveErrorMessage, aiCheck, layout }: SelfAssessmentProps) {
-  const [outcome, setOutcome] = useState<GradingOutcome | null>(null)
+export function SelfAssessment({ name, onSave, saveErrorMessage, aiCheck, layout, suggestion }: SelfAssessmentProps) {
+  const [outcome, setOutcome] = useState<GradingOutcome | null>(suggestion?.outcome ?? null)
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const groupRef = useRef<HTMLFieldSetElement>(null)
@@ -43,7 +54,10 @@ export function SelfAssessment({ name, onSave, saveErrorMessage, aiCheck, layout
 
   useEffect(() => {
     scrollBelowIntoView(continueRef.current)
-    groupRef.current?.focus({ preventScroll: true })
+    const preselected = suggestion ? radioRefs.current[OUTCOMES.indexOf(suggestion.outcome)] : null
+    ;(preselected ?? groupRef.current)?.focus({ preventScroll: true })
+    // Only on mount: the parent keys this per question.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // Tab cycles through the grade radios and, when usable, the Lotse button (focus only, no selection).
@@ -136,7 +150,16 @@ export function SelfAssessment({ name, onSave, saveErrorMessage, aiCheck, layout
         ))}
       </fieldset>
 
-      {aiCheck ? (
+      {suggestion ? (
+        <LotseSuggestion
+          outcome={suggestion.outcome}
+          sicher={suggestion.sicher}
+          feedback={suggestion.feedback}
+          richtigGenannt={suggestion.richtigGenannt}
+          fehlt={suggestion.fehlt}
+          footer="Nur ein Vorschlag – du bestätigst die Bewertung selbst (Enter übernimmt ihn)."
+        />
+      ) : aiCheck ? (
         <AiAnswerCheck
           questionId={aiCheck.questionId}
           answer={aiCheck.answer}

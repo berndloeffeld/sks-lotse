@@ -18,7 +18,9 @@ updates:
         update-types: [minor, patch]
     # pypdf extracts the official catalog wording from the PDF (catalog_seed.py), and every migration
     # re-parses it. 7.1 changed the word-spacing heuristics (e.g. "d es", "Karte nnullebene"), which
-    # breaks ANSWER_TEXT_FIXES and would alter the wording. Bump it by hand, diffing the extracted
+    # breaks ANSWER_TEXT_FIXES and would alter the wording; 7.2.0 still does (checked 2026-12-07, Aikido
+    # flags 7.0.1 for DoS via crafted PDFs, which doesn't apply: it only ever reads our own committed
+    # PDF). Bump it by hand, diffing the extracted
     # text of both PDFs between the versions first.
     ignore:
       - dependency-name: pypdf
@@ -39,6 +41,9 @@ updates:
       - dependency-name: vitest
         update-types: ["version-update:semver-major"]
       - dependency-name: "@vitest/coverage-v8"
+        update-types: ["version-update:semver-major"]
+      # jest-dom 8 requires vitest >=5 <6 as a peer, so it waits for the same pin.
+      - dependency-name: "@testing-library/jest-dom"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
