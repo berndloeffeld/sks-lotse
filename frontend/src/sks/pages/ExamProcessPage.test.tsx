@@ -70,7 +70,9 @@ describe('ExamProcessPage', () => {
     renderExamProcessPage()
 
     expect(screen.getByText(/SKS Lotse hilft dir dabei bisher nicht/)).toBeInTheDocument()
-    expect(within(screen.getByRole('main')).queryByRole('link', { name: 'Kartenaufgaben' })).not.toBeInTheDocument()
+    expect(
+      within(screen.getByRole('main')).queryByRole('link', { name: 'amtlichen Kartenaufgaben der WSV' }),
+    ).not.toBeInTheDocument()
     expect(screen.getByText(/SKS Lotse deckt ausschließlich die Theorie ab/)).toBeInTheDocument()
   })
 
@@ -78,10 +80,9 @@ describe('ExamProcessPage', () => {
     vi.stubEnv('VITE_CHART_EXERCISES', 'on')
     renderExamProcessPage()
 
-    expect(within(screen.getByRole('main')).getByRole('link', { name: 'Kartenaufgaben' })).toHaveAttribute(
-      'href',
-      '/charts',
-    )
+    expect(
+      within(screen.getByRole('main')).getByRole('link', { name: 'amtlichen Kartenaufgaben der WSV' }),
+    ).toHaveAttribute('href', '/charts')
     expect(screen.queryByText(/SKS Lotse hilft dir dabei bisher nicht/)).not.toBeInTheDocument()
   })
 

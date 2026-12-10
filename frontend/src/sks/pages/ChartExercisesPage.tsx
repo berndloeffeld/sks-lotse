@@ -55,8 +55,9 @@ function ChartExercisesLayout({ nav, children }: { nav: 'account' | 'public'; ch
     <PageLayout title="SKS-Kartenaufgaben" nav={nav} compact>
       <section className="flex flex-col gap-3">
         <p className="text-ink">
-          Die amtlichen Kartenaufgaben für den zweiten Teil der schriftlichen Prüfung: je 30 Punkte in 90 Minuten,
-          gerechnet und gezeichnet in der Übungskarte 49 (INT 1463).
+          Die amtlichen SKS-Kartenaufgaben online üben, mit amtlicher Lösung und Herleitung. Sie sind der zweite Teil
+          der schriftlichen Prüfung: je 30 Punkte in 90 Minuten, gerechnet und gezeichnet in der Übungskarte 49 (INT
+          1463).
         </p>
         <p className="text-sm text-ink-soft">
           Seekarte, Begleitheft und Navigationsbesteck brauchst du selbst. SKS Lotse zeigt dir die Aufgaben eine nach

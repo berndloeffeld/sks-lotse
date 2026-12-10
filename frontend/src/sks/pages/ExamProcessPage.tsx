@@ -89,13 +89,13 @@ export function ExamProcessPage() {
         </p>
         {chartExercisesForGuests() ? (
           <p>
-            Bei SKS Lotse übst du die amtlichen{' '}
+            Bei SKS Lotse übst du die{' '}
             <Link to="/charts" className="text-primary underline hover:no-underline">
-              Kartenaufgaben
+              amtlichen Kartenaufgaben der WSV
             </Link>{' '}
-            der WSV Aufgabe für Aufgabe, mit amtlicher Lösung und Herleitung – kostenlos, auch ohne Anmeldung. Die
-            Handhabung von Kursdreieck und Zirkel übst du zusätzlich am besten mit einer echten Seekarte, zum Beispiel
-            im Vorbereitungskurs einer Segelschule.
+            Aufgabe für Aufgabe, mit amtlicher Lösung und Herleitung – kostenlos, auch ohne Anmeldung. Die Handhabung
+            von Kursdreieck und Zirkel übst du zusätzlich am besten mit einer echten Seekarte, zum Beispiel im
+            Vorbereitungskurs einer Segelschule.
           </p>
         ) : (
           <p>

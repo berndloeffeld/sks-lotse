@@ -42,10 +42,9 @@ export function PrivacyContent() {
           (Erfüllung des Nutzungsvertrags) bzw. lit. f DSGVO (berechtigtes Interesse an einer sicheren Anmeldung). Für
           den Versand der Login-Codes, der Kaufbestätigung und – nach einer Änderung der E-Mail-Adresse – eines
           Hinweises an die bisherige Adresse per E-Mail setzen wir den Dienst Resend ein, der dabei in unserem Auftrag
-          tätig wird. Bei jedem Login speichern wir außerdem den Zeitpunkt der letzten Anmeldung sowie, welcher Version
-          unserer{' '}
+          tätig wird. Bei jedem Login speichern wir außerdem den Zeitpunkt der letzten Anmeldung sowie, welcher{' '}
           <Link to="/terms" className="underline hover:text-primary">
-            AGB
+            Version unserer AGB
           </Link>{' '}
           Sie zuletzt zugestimmt haben und wann. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO
           (Vertragserfüllung/Zustimmungsnachweis) bzw. lit. f DSGVO (berechtigtes Interesse an einer begrenzten

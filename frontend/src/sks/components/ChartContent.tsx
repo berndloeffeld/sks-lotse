@@ -101,9 +101,10 @@ function SolutionText({ parts }: { parts: ChartSolutionPart[] }) {
 }
 
 /** The official results; the working that leads to them (tide tables, course conversions …) only on request. */
-export function OfficialSolution({ task }: { task: ChartAttemptTask }) {
+// headingLevel 'none' where it repeats down the sheet's task list (like the topic's question list).
+export function OfficialSolution({ task, headingLevel }: { task: ChartAttemptTask; headingLevel?: 'none' }) {
   return (
-    <AnswerBox variant="official" title="Amtliche Lösung">
+    <AnswerBox variant="official" title="Amtliche Lösung" headingLevel={headingLevel}>
       <SolutionText parts={task.solution} />
       <DerivationDetails blocks={task.derivation} />
     </AnswerBox>
