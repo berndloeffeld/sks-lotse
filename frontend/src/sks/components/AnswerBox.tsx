@@ -17,13 +17,16 @@ const VARIANT = {
 interface AnswerBoxProps {
   variant: keyof typeof VARIANT
   title: string
-  // The level that fits the page's outline; the look stays the same.
-  headingLevel?: 2 | 3
+  // The level that fits the page's outline; the look stays the same. 'none' where the box repeats
+  // down a list (the topic's question list), so the outline isn't the same heading over and over.
+  headingLevel?: HeadingLevel
   children: ReactNode
 }
 
+type HeadingLevel = 2 | 3 | 'none'
+
 export function AnswerBox({ variant, title, headingLevel = 3, children }: AnswerBoxProps) {
-  const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  const Heading = headingLevel === 'none' ? 'p' : headingLevel === 2 ? 'h2' : 'h3'
   return (
     <section className={`flex flex-col gap-1 rounded-tile border-l-4 px-3 py-2 ${VARIANT[variant]}`}>
       <Heading className="font-mono text-xs tracking-wide text-ink-soft uppercase">{title}</Heading>
@@ -101,7 +104,7 @@ export function OfficialAnswerBox({
   text: string | null | undefined
   images: QuestionImage[]
   derivation?: DerivationBlock[]
-  headingLevel?: 2 | 3
+  headingLevel?: HeadingLevel
 }) {
   return (
     <AnswerBox variant="official" title="Amtliche Antwort" headingLevel={headingLevel}>

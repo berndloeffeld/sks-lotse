@@ -7,12 +7,26 @@ import { sectionHeading } from './headingStyles'
 // Every question of a topic with its official answer, each folded shut, below the practice run
 // (ADR-0054): to look one up, and so the page's HTML carries the whole topic for search engines,
 // while the answer stays hidden until it is opened. The wording is the official catalog's, unchanged.
-export function TopicQuestionList({ questions }: { questions: Question[] }) {
+// The intro only repeats the topic's catalog name and subject, so the page's text carries the words
+// of its title and H1.
+export function TopicQuestionList({
+  questions,
+  topicName,
+  subjectLabel,
+}: {
+  questions: Question[]
+  topicName: string
+  subjectLabel: string
+}) {
   return (
     <section aria-labelledby="topic-questions" className="flex flex-col gap-3 border-t border-border pt-8">
       <h2 id="topic-questions" className={sectionHeading}>
         Alle Fragen dieses Themas
       </h2>
+      <p className="text-sm text-ink-soft">
+        Alle {questions.length} amtlichen SKS-Fragen zum Thema „{topicName}“ im Fach {subjectLabel}, jeweils mit der
+        amtlichen Antwort zum Aufklappen.
+      </p>
       <ul className="flex flex-col">
         {questions.map((question) => (
           <li key={question.id} id={`frage-${question.number}`} className="border-b border-border last:border-b-0">
@@ -32,6 +46,7 @@ export function TopicQuestionList({ questions }: { questions: Question[] }) {
                   text={question.answer_text}
                   images={question.answer_images}
                   derivation={question.derivation}
+                  headingLevel="none"
                 />
               </div>
             </details>

@@ -247,7 +247,8 @@ export function LandingPage() {
               </h1>
               <p className="mt-4 text-surface-alt sm:mt-6 sm:text-lg">
                 Die SKS App mit allen Originalfragen des amtlichen Fragenkatalogs, online in eigenen Worten beantwortet
-                wie in der Prüfung. Mit Konto merkt sich SKS Lotse, was du vergisst, und fragt es rechtzeitig wieder ab.
+                wie in der Prüfung. Mit Konto merkt sich SKS Lotse, was du vergisst, und fragt es rechtzeitig wieder ab,
+                bis es wirklich sitzt.
               </p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
@@ -348,12 +349,12 @@ export function LandingPage() {
         <TrackedSection name="catalog" track={track} className={`${CONTENT} py-16`}>
           <h2 className="font-serif text-3xl text-primary">Der amtliche SKS-Fragenkatalog</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
-            Die theoretische SKS-Prüfung deckt vier Fächer ab: Navigation, Schifffahrtsrecht, Wetterkunde und
-            Seemannschaft. Im echten Fragebogen sind sie mit 9, 7, 5 und 9 Fragen vertreten – zusammen 30 Fragen in 90
-            Minuten, ohne Hilfsmittel. Zweiter Teil der schriftlichen Prüfung ist die Kartenaufgabe in der Übungskarte.
-            SKS Lotse bildet den kompletten amtlichen Fragenkatalog ab, in beiden Prüfungsvarianten „Segeln und Motor“
-            und „Motor“ – mit genau den Originalfragen und -musterantworten, die auch im Examen vorkommen, nicht mit
-            umformulierten oder gekürzten Versionen.
+            Die SKS-Theorie umfasst vier Fächer: Navigation, Schifffahrtsrecht, Wetterkunde und Seemannschaft. Im echten
+            Fragebogen sind sie mit 9, 7, 5 und 9 Fragen vertreten – zusammen 30 Fragen in 90 Minuten, ohne Hilfsmittel.
+            Zweiter Teil der schriftlichen Prüfung ist die Kartenaufgabe in der Übungskarte. SKS Lotse bildet den
+            kompletten amtlichen Fragenkatalog ab, in beiden Prüfungsvarianten „Segeln und Motor“ und „Motor“ – mit
+            genau den Originalfragen und -musterantworten, die auch im Examen vorkommen, nicht mit umformulierten oder
+            gekürzten Versionen.
           </p>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <Link
@@ -394,9 +395,9 @@ export function LandingPage() {
               <h2 className="font-serif text-3xl">Kostenlos starten</h2>
               <p className="mt-3 max-w-xl text-sm text-surface-alt">
                 Die Grundfunktion bleibt dauerhaft kostenlos. Der Lotsen-Check läuft über Tokens (eines pro
-                Katalogfrage, zwei je Aufgabe einer Kartenaufgabe, ohne Abo). Die aktuellen Preise stehen auf der Seite{' '}
+                Katalogfrage, zwei je Aufgabe einer Kartenaufgabe, ohne Abo). Die aktuellen Preise stehen auf der{' '}
                 <Link to="/pricing" onClick={landingClick(track, 'pricing')} className="underline hover:text-surface">
-                  Preise
+                  Preisseite
                 </Link>
                 .
               </p>
