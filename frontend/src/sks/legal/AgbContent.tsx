@@ -10,9 +10,9 @@ export function AgbContent() {
       <ProseSection title="1. Geltungsbereich und Vertragspartner">
         <p>
           Diese Allgemeinen Geschäftsbedingungen (AGB) regeln die Nutzung von SKS Lotse (sks-lotse.de). Vertragspartner
-          ist Bernd Löffeld (Angaben siehe{' '}
+          ist Bernd Löffeld (
           <Link to="/imprint" className="underline hover:text-primary">
-            Impressum
+            Angaben siehe Impressum
           </Link>
           ).
         </p>

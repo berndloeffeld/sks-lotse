@@ -112,9 +112,9 @@ export function LearningMethodPage() {
           </Item>
         </ul>
         <p>
-          Alle drei findest du unter{' '}
+          Alle drei findest du in der{' '}
           <Link to="/learn" className={LINK}>
-            Lernen
+            Übersicht zum Lernen
           </Link>
           . Ohne Anmeldung kannst du jedes Thema üben und dich bewerten, es wird aber nichts gespeichert. Mit
           kostenlosem Konto merkt sich SKS Lotse deinen Lernstand auf jedem Gerät und zählt auch die Probeprüfung mit,

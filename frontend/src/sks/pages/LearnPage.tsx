@@ -182,7 +182,7 @@ export function LearnPage() {
   return (
     <PageLayout
       title={isAuthenticated ? 'Lernen' : 'SKS-Fragenkatalog'}
-      subtitle="Wähle ein Thema und arbeite dich durch den amtlichen Fragenkatalog."
+      subtitle="Den SKS-Fragenkatalog online lernen, nach Themen gegliedert: Wähle ein Thema und arbeite dich durch den amtlichen Katalog."
       nav="public"
       bands
     >

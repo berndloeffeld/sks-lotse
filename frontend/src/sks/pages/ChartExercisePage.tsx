@@ -219,8 +219,9 @@ function SheetPage({ number, overview, exercise, sheet, loadError, onRetry, nav,
         <>
           <section className="flex flex-col gap-2">
             <p className="text-ink">
-              {exercise.task_count} Aufgaben, {exercise.max_points} Punkte, in der Prüfung 90 Minuten. Du bearbeitest
-              die Aufgaben nacheinander. Nach jeder Aufgabe siehst du die amtliche Lösung und gibst dir selbst Punkte.
+              Eine amtliche Kartenaufgabe für die SKS-Navigation: {exercise.task_count} Aufgaben, {exercise.max_points}{' '}
+              Punkte, in der Prüfung 90 Minuten. Du bearbeitest die Aufgaben nacheinander. Nach jeder Aufgabe siehst du
+              die amtliche Lösung und gibst dir selbst Punkte.
             </p>
             <ChartSheetVideo number={exercise.number} />
           </section>

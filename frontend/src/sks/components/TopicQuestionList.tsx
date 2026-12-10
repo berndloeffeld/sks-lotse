@@ -24,8 +24,8 @@ export function TopicQuestionList({
         Alle Fragen dieses Themas
       </h2>
       <p className="text-sm text-ink-soft">
-        Alle {questions.length} amtlichen SKS-Fragen zum Thema „{topicName}“ im Fach {subjectLabel}, jeweils mit der
-        amtlichen Antwort zum Aufklappen.
+        Alle {questions.length} amtlichen SKS-Fragen zum Thema „{topicName}“ im Fach {subjectLabel}, mit den amtlichen
+        Antworten zum Aufklappen.
       </p>
       <ul className="flex flex-col">
         {questions.map((question) => (

@@ -28,7 +28,7 @@ export function ChartSheetTaskList({ sheet }: { sheet: ChartSheet }) {
               </summary>
               <div className="mt-3 flex flex-col gap-3">
                 <ChartTaskText task={taskView(task, undefined, true)} />
-                <OfficialSolution task={taskView(task, undefined, true)} />
+                <OfficialSolution task={taskView(task, undefined, true)} headingLevel="none" />
               </div>
             </details>
           </li>

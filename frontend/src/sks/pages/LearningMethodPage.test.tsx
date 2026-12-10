@@ -41,9 +41,8 @@ describe('LearningMethodPage', () => {
     for (const mode of ['Nach Thema:', 'Fokus:', 'Auffrischen:']) {
       expect(screen.getByText(mode)).toBeInTheDocument()
     }
-    // The header also has a "Lernen" link.
     const main = within(screen.getByRole('main'))
-    expect(main.getByRole('link', { name: 'Lernen' })).toHaveAttribute('href', '/learn')
+    expect(main.getByRole('link', { name: 'Übersicht zum Lernen' })).toHaveAttribute('href', '/learn')
     expect(main.getByRole('link', { name: 'So läuft die SKS-Prüfung ab' })).toHaveAttribute('href', '/exam-process')
     expect(main.getByRole('link', { name: 'häufigen Fragen' })).toHaveAttribute('href', '/faq')
   })
