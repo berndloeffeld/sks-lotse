@@ -20,7 +20,8 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # 33–43 min since exam_check.py joined the scope (#417); 45 cancelled a run (#422).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
         with:
