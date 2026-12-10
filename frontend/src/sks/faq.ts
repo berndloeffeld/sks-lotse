@@ -24,7 +24,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'ohne-anmeldung',
     question: 'Kann ich auch ohne Anmeldung lernen?',
     answer:
-      'Ja. Unter [Lernen](/learn) sind alle Fragen des amtlichen Katalogs nach Themen frei zum Üben: Frage lesen, Antwort aufschreiben, mit der amtlichen Antwort vergleichen. Ebenso die amtlichen Kartenaufgaben, Aufgabe für Aufgabe mit der amtlichen Lösung. Auch ohne Anmeldung bewertest du dich selbst und siehst am Ende der Runde, wie sie lief; bei uns wird aber nichts gespeichert (das Formblatt der Kartenaufgaben bleibt nur in deinem Browser), und es gibt keinen Lernstand. Mit Anmeldung behältst du deinen Lernstand auf jedem Gerät und bekommst Fokus, Auffrischen, die Probeprüfung und den Lotsen-Check.',
+      'Ja. Unter [Lernen nach Thema](/learn) sind alle Fragen des amtlichen Katalogs frei zum Üben: Frage lesen, Antwort aufschreiben, mit der amtlichen Antwort vergleichen. Ebenso die amtlichen Kartenaufgaben, Aufgabe für Aufgabe mit der amtlichen Lösung. Auch ohne Anmeldung bewertest du dich selbst und siehst am Ende der Runde, wie sie lief; bei uns wird aber nichts gespeichert (das Formblatt der Kartenaufgaben bleibt nur in deinem Browser), und es gibt keinen Lernstand. Mit Anmeldung behältst du deinen Lernstand auf jedem Gerät und bekommst Fokus, Auffrischen, die Probeprüfung und den Lotsen-Check.',
   },
   {
     id: 'app',
@@ -36,7 +36,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'lernmodi',
     question: 'Welche Lernmodi gibt es?',
     answer:
-      'Nach Thema: ein Thema nach dem anderen. Fokus: deine Stern-Themen, was du am längsten nicht richtig hattest, kommt zuerst. Auffrischen: bis zu 20 Fragen, die du schon sicher konntest und die möglicherweise verblasst sind oder bald verblassen könnten. Alle drei findest du unter [Lernen](/learn).',
+      'Nach Thema: ein Thema nach dem anderen. Fokus: deine Stern-Themen, was du am längsten nicht richtig hattest, kommt zuerst. Auffrischen: bis zu 20 Fragen, die du schon sicher konntest und die möglicherweise verblasst sind oder bald verblassen könnten. Alle drei findest du in der [Übersicht zum Lernen](/learn).',
   },
   {
     id: 'gelernt',
@@ -48,19 +48,19 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'lernstand-sinkt',
     question: 'Warum sinkt mein Lernstand, wenn ich länger pausiere?',
     answer:
-      'Was man nicht wiederholt, vergisst man. Wir schätzen für jede Frage, wie lange du sie voraussichtlich behältst. Läuft diese Zeit ab, gilt die Frage wieder als offen und kommt in der Übung zurück – so bleibt dein Lernstand ein ehrlicher Hinweis auf die Prüfungsreife. Mit dem Modus „Auffrischen“ holst du gezielt Fragen zurück, die möglicherweise verblasst sind oder bald verblassen könnten. Mehr zur Idee dahinter unter [Lernmethode](/learning-method).',
+      'Was man nicht wiederholt, vergisst man. Wir schätzen für jede Frage, wie lange du sie voraussichtlich behältst. Läuft diese Zeit ab, gilt die Frage wieder als offen und kommt in der Übung zurück – so bleibt dein Lernstand ein ehrlicher Hinweis auf die Prüfungsreife. Mit dem Modus „Auffrischen“ holst du gezielt Fragen zurück, die möglicherweise verblasst sind oder bald verblassen könnten. Mehr zur Idee dahinter in der [Erklärung der Lernmethode](/learning-method).',
   },
   {
     id: 'tokens',
     question: 'Was ist ein Token?',
     answer:
-      'Ein Token ist die Einheit, mit der der Lotsen-Check (die KI-Antwortprüfung) bezahlt wird: 1 Token je Frage aus dem Katalog, 2 Tokens je Aufgabe einer Kartenaufgabe (dort rechnet der Lotse deine Werte nach und sucht deinen Fehler), 20 Tokens für eine ganze Probeprüfung; der Preis und dein Guthaben stehen jeweils auf dem Knopf. Bei der Anmeldung bekommst du ein paar Tokens geschenkt; weitere lassen sich in Paketen nachkaufen; die aktuellen Pakete und Preise stehen unter [Preise](/pricing). Tokens verfallen nicht durch Zeitablauf, gehen aber mit deinem Konto verloren, wenn es gelöscht wird – auch wenn wir es nach zwölf Monaten ohne Login löschen (das kündigen wir nach Möglichkeit vorher per E-Mail an).',
+      'Ein Token ist die Einheit, mit der der Lotsen-Check (die KI-Antwortprüfung) bezahlt wird: 1 Token je Frage aus dem Katalog, 2 Tokens je Aufgabe einer Kartenaufgabe (dort rechnet der Lotse deine Werte nach und sucht deinen Fehler), 20 Tokens für eine ganze Probeprüfung; der Preis und dein Guthaben stehen jeweils auf dem Knopf. Bei der Anmeldung bekommst du ein paar Tokens geschenkt; weitere lassen sich in Paketen nachkaufen; die aktuellen Pakete und Preise stehen auf der [Preisseite](/pricing). Tokens verfallen nicht durch Zeitablauf, gehen aber mit deinem Konto verloren, wenn es gelöscht wird – auch wenn wir es nach zwölf Monaten ohne Login löschen (das kündigen wir nach Möglichkeit vorher per E-Mail an).',
   },
   {
     id: 'tokens-kaufen',
     question: 'Wie kaufe ich Tokens und wie zahle ich?',
     answer:
-      'Melde dich an, öffne die [Preise](/pricing), wähle ein Paket und bestätige, dass die Tokens sofort bereitgestellt werden. Danach wirst du zur Zahlung an unseren Zahlungsanbieter weitergeleitet. Die Tokens werden dir nach der Zahlung automatisch gutgeschrieben. Es ist ein Einmalkauf ohne Abo. Weil die Tokens sofort bereitgestellt werden, erlischt das Widerrufsrecht mit deiner ausdrücklichen Zustimmung; Näheres in den [AGB](/terms).',
+      'Melde dich an, öffne die [Übersicht der Tokenpakete](/pricing), wähle ein Paket und bestätige, dass die Tokens sofort bereitgestellt werden. Danach wirst du zur Zahlung an unseren Zahlungsanbieter weitergeleitet. Die Tokens werden dir nach der Zahlung automatisch gutgeschrieben. Es ist ein Einmalkauf ohne Abo. Weil die Tokens sofort bereitgestellt werden, erlischt das Widerrufsrecht mit deiner ausdrücklichen Zustimmung; Näheres in den [Allgemeinen Geschäftsbedingungen](/terms).',
   },
   {
     id: 'ki-pruefung',
@@ -78,7 +78,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'kartenaufgaben',
     question: 'Was sind die Kartenaufgaben?',
     answer:
-      'Die Kartenaufgabe ist der zweite Teil der schriftlichen SKS-Theorieprüfung im Fach Navigation: Du trägst Orte, Kurse und Peilungen in die Seekarte ein und rechnest mit Gezeiten und Strom. Unter [Kartenaufgaben](/charts) übst du mit den amtlichen Aufgabenbögen der WSV: Aufgabe für Aufgabe schreibst du deine Antwort auf, siehst die amtliche Lösung samt Herleitung und vergibst dir selbst Punkte. Der Lotsen-Check rechnet auf Wunsch deine Werte nach und sucht deinen Fehler. Zu jedem Bogen verlinken wir außerdem eine Video-Anleitung auf YouTube.',
+      'Die Kartenaufgabe ist der zweite Teil der schriftlichen SKS-Theorieprüfung im Fach Navigation: Du trägst Orte, Kurse und Peilungen in die Seekarte ein und rechnest mit Gezeiten und Strom. Unter Kartenaufgaben übst du mit den [amtlichen Aufgabenbögen der WSV](/charts): Aufgabe für Aufgabe schreibst du deine Antwort auf, siehst die amtliche Lösung samt Herleitung und vergibst dir selbst Punkte. Der Lotsen-Check rechnet auf Wunsch deine Werte nach und sucht deinen Fehler. Zu jedem Bogen verlinken wir außerdem eine Video-Anleitung auf YouTube.',
   },
   {
     id: 'pruefungssimulation',
@@ -102,7 +102,7 @@ export const FAQ: { id: string; question: string; answer: string }[] = [
     id: 'praxis',
     question: 'Bereitet SKS Lotse auch auf die praktische Prüfung vor?',
     answer:
-      'Nein, SKS Lotse deckt ausschließlich die SKS-Theorieprüfung ab: den amtlichen Fragenkatalog und die amtlichen Kartenaufgaben. Die praktische Ausbildung und Prüfung – zum Beispiel für Manöver auf einer Segelyacht – holst du dir bei einer Segelschule. Mehr dazu unter [So läuft die SKS-Prüfung ab](/exam-process).',
+      'Nein, SKS Lotse deckt ausschließlich die SKS-Theorieprüfung ab: den amtlichen Fragenkatalog und die amtlichen Kartenaufgaben. Die praktische Ausbildung und Prüfung – zum Beispiel für Manöver auf einer Segelyacht – holst du dir bei einer Segelschule. Mehr dazu im [Ablauf von Theorie- und Praxisprüfung](/exam-process).',
   },
 ]
 

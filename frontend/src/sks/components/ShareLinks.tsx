@@ -50,16 +50,13 @@ export function ShareLinks() {
       <span className="font-mono text-xs tracking-wide text-surface-alt uppercase">Sag&apos;s weiter</span>
       <div className="flex items-center gap-3">
         {TARGETS.map(({ label, href, background, glyph, external }) => (
-          <a
-            key={label}
-            href={href}
-            aria-label={label}
-            {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-          >
+          <a key={label} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
             <svg width={ICON_SIZE} height={ICON_SIZE} viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="12" fill={background} />
               {glyph}
             </svg>
+            {/* Visible to screen readers and crawlers alike: an icon-only link would have no link text. */}
+            <span className="sr-only">{label}</span>
           </a>
         ))}
       </div>

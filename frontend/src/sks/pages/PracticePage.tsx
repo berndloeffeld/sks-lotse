@@ -92,7 +92,11 @@ function GuestPractice({ subject, topicSlug }: TopicProps) {
             keepOrder
             guest
           />
-          <TopicQuestionList questions={questions} />
+          <TopicQuestionList
+            questions={questions}
+            topicName={topic?.name ?? ''}
+            subjectLabel={SUBJECT_LABELS[subject] ?? subject}
+          />
         </>
       )}
     </PageLayout>
@@ -131,7 +135,11 @@ function MemberPractice({ subject, topicSlug }: TopicProps) {
             standings={data.standings}
             onGraded={onGraded}
           />
-          <TopicQuestionList questions={data.questions} />
+          <TopicQuestionList
+            questions={data.questions}
+            topicName={data.topic?.name ?? ''}
+            subjectLabel={SUBJECT_LABELS[subject] ?? subject}
+          />
         </>
       )}
     </PageLayout>

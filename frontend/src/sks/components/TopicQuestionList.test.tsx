@@ -32,8 +32,16 @@ const QUESTIONS: Question[] = [
 
 describe('TopicQuestionList', () => {
   it('lists every question folded shut, each with an anchor, its answer in the page', async () => {
-    const { container } = render(<TopicQuestionList questions={QUESTIONS} />)
+    const { container } = render(
+      <TopicQuestionList questions={QUESTIONS} topicName="Seekarten" subjectLabel="Navigation" />,
+    )
     const list = screen.getByRole('region', { name: 'Alle Fragen dieses Themas' })
+
+    // The intro repeats the topic's name and subject, for the words of the page's title and H1.
+    expect(list).toHaveTextContent('Alle 2 amtlichen SKS-Fragen zum Thema „Seekarten“ im Fach Navigation')
+    // The answer's label repeats down the list, so it isn't a heading there.
+    expect(screen.getAllByText('Amtliche Antwort')).toHaveLength(2)
+    expect(screen.queryByRole('heading', { name: 'Amtliche Antwort' })).not.toBeInTheDocument()
 
     expect(within(list).getAllByRole('listitem')).toHaveLength(2)
     expect(container.querySelector('#frage-29')).toHaveTextContent('Nr. 29')
