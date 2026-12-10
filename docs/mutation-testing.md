@@ -6,8 +6,8 @@ line — a "mutant") and re-runs the tests. A mutant a test fails on is **killed
 passes **survived**, i.e. the tests don't pin that behavior down. Mutation score = killed / all.
 
 **It runs daily** (03:00 UTC, `.github/workflows/mutation-testing.yml`, also startable by hand from the
-Actions tab), not on every PR, so it never holds up merges. A CI run takes about 30 minutes for the backend job
-(timeout 45) and about 25–30 for the frontend job (timeout 60), whose 4-vCPU runner Stryker splits into two
+Actions tab), not on every PR, so it never holds up merges. A CI run takes about 35–45 minutes for the backend job
+(timeout 60) and about 25–35 for the frontend job (timeout 60), whose 4-vCPU runner Stryker splits into two
 TypeScript-checker and two test-runner processes — locally it takes a few minutes. Those are the only runtimes this page states. A job that
 runs into its timeout ends as `cancelled`, and the alert job treats every result but `success` as a failed run. A failed run opens an issue
 ("Mutation testing failed"); a regression therefore surfaces up to a day after the change that caused it. Each job fails if fewer than
