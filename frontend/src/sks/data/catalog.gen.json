@@ -227,7 +227,7 @@
    "number": 19,
    "topic": "seekarten",
    "question_text": "Was sind Leitfeuer (direction lights)?",
-   "answer_text": "Leitfeuer sind Einzelfeuer, die durch Sektoren verschiedener Farbe oder Kennung (Leit- oder Warnsektoren) im Allgemeinen ein Fahrwasser , eine Hafeneinfahrt oder einen freien Seeraum zwischen Untiefen bezeichnen.",
+   "answer_text": "Leitfeuer sind Einzelfeuer, die durch Sektoren verschiedener Farbe oder Kennung (Leit- oder Warnsektoren) im Allgemeinen ein Fahrwasser, eine Hafeneinfahrt oder einen freien Seeraum zwischen Untiefen bezeichnen.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -493,7 +493,7 @@
    "number": 14,
    "topic": "nautische-publikationen",
    "question_text": "Worauf beziehen sich die Höhenangaben der Leuchtfeuer in Leuchtfeuerverzeichnissen in der Nord- und Ostsee?",
-   "answer_text": "In Gewässern mit Gezeiten (z. B. Nordsee) auf mittleres Hochwasser , in gezeitenlosen Gewässern (z. B. Ostsee) auf mittleren Wasserstand.",
+   "answer_text": "In Gewässern mit Gezeiten (z. B. Nordsee) auf mittleres Hochwasser, in gezeitenlosen Gewässern (z. B. Ostsee) auf mittleren Wasserstand.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -773,7 +773,7 @@
    "number": 59,
    "topic": "ortsbestimmung-navigieren",
    "question_text": "Wo finden Sie die erforderlichen Werte der Missweisung? Worauf ist dabei zu achten?",
-   "answer_text": "1. Die Missweisung findet sich in der Seekarte eingedruckt für ein bestimmtes Jahr .\n2. Dieser Wert muss mit der ebenfalls in der Seekarte angegebenen jährlichen Änderung auf das Jahr der Benutzung berichtigt werden.",
+   "answer_text": "1. Die Missweisung findet sich in der Seekarte eingedruckt für ein bestimmtes Jahr.\n2. Dieser Wert muss mit der ebenfalls in der Seekarte angegebenen jährlichen Änderung auf das Jahr der Benutzung berichtigt werden.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -1293,7 +1293,7 @@
    "number": 112,
    "topic": "elektronische-navigation",
    "question_text": "Welche besondere Bedeutung hat AIS für die Sportschifffahrt im Vergleich mit der Radaranzeige auf anderen Schiffen?",
-   "answer_text": "Sportfahrzeuge werden häufig auf den Radargeräten anderer Schiffe nicht sicher angezeigt bzw. die Anzeigen gehen im Seegangsclutter oder in der Informationsfülle unter . Da jetzt auf vielen Schiffen die AIS-Daten zusätzlich im Radar dargestellt werden, besteht die Gefahr, dass Sportfahrzeuge noch weniger auffällig sind, wenn sie nicht selbst mit AIS ausgerüstet sind.",
+   "answer_text": "Sportfahrzeuge werden häufig auf den Radargeräten anderer Schiffe nicht sicher angezeigt bzw. die Anzeigen gehen im Seegangsclutter oder in der Informationsfülle unter. Da jetzt auf vielen Schiffen die AIS-Daten zusätzlich im Radar dargestellt werden, besteht die Gefahr, dass Sportfahrzeuge noch weniger auffällig sind, wenn sie nicht selbst mit AIS ausgerüstet sind.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -1303,7 +1303,7 @@
    "number": 113,
    "topic": "elektronische-navigation",
    "question_text": "Welche Navigationsgeräte sollten Sie auf einer Yacht auch bei Kurzfahrten nahe der Küste mindestens an Bord haben?",
-   "answer_text": "Steuerkompass, Peilkompass, Lot, Log, Uhr .",
+   "answer_text": "Steuerkompass, Peilkompass, Lot, Log, Uhr.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -1313,7 +1313,7 @@
    "number": 114,
    "topic": "elektronische-navigation",
    "question_text": "Was gehört zur navigatorischen Mindestausrüstung einer Yacht in Küstengewässern? Nennen Sie mindestens 6 Beispiele.",
-   "answer_text": "1. Steuerkompass,\n2. Peileinrichtung,\n3. terrestrisches oder satellitengestütztes Funknavigationsgerät,\n4. Log,\n5. Lot,\n6. Fernglas,\n7. Barometer ,\n8. Weltempfänger für Rundfunk,\n9. Seebücher und auf den neuesten Stand berichtigte Seekarten für das zu befahrende Seegebiet,\n10. Logbuch,\n11. Uhr/Zeitmesser .",
+   "answer_text": "1. Steuerkompass,\n2. Peileinrichtung,\n3. terrestrisches oder satellitengestütztes Funknavigationsgerät,\n4. Log,\n5. Lot,\n6. Fernglas,\n7. Barometer,\n8. Weltempfänger für Rundfunk,\n9. Seebücher und auf den neuesten Stand berichtigte Seekarten für das zu befahrende Seegebiet,\n10. Logbuch,\n11. Uhr/Zeitmesser.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -2344,7 +2344,7 @@
    "number": 57,
    "topic": "seeschstro-kennzeichnung",
    "question_text": "Was sind Seeschifffahrtsstraßen im Sinne der SeeSchStrO?",
-   "answer_text": "Seeschifffahrtsstraßen im Sinne dieser Verordnung sind:\n1. Wasserflächen zwischen der Küstenlinie bei mittlerem Hochwasser oder der seewärtigen Begrenzung der Binnenwasserstraßen und einer Linie von drei Seemeilen seewärts der Basislinie,\n2. die durchgehend durch laterale Zeichen (Tonnen) begrenzten Wasserflächen der seewärtigen Teile der Fahrwasser im Küstenmeer ,\n3. Wasserflächen zwischen den Ufern bestimmter Binnenwasserstraßen.",
+   "answer_text": "Seeschifffahrtsstraßen im Sinne dieser Verordnung sind:\n1. Wasserflächen zwischen der Küstenlinie bei mittlerem Hochwasser oder der seewärtigen Begrenzung der Binnenwasserstraßen und einer Linie von drei Seemeilen seewärts der Basislinie,\n2. die durchgehend durch laterale Zeichen (Tonnen) begrenzten Wasserflächen der seewärtigen Teile der Fahrwasser im Küstenmeer,\n3. Wasserflächen zwischen den Ufern bestimmter Binnenwasserstraßen.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -2364,7 +2364,7 @@
    "number": 62,
    "topic": "seeschstro-kennzeichnung",
    "question_text": "Auf der Elbe hören Sie nachts vor sich von einem Fahrzeug, das zusätzlich zu seinen Fahrtlichtern ein rotes Rundumlicht führt, fortwährend das Schallsignal kurz-lang. Um welches Schallsignal handelt es sich, wann ist es zu geben und wie verhalten Sie sich?",
-   "answer_text": "Es handelt sich um das Bleib-weg-Signal, das von einem Fahrzeug gegeben wird, bei dem bestimmte gefährliche Güter oder radioaktive Stoffe frei werden oder drohen frei zu werden oder es besteht Explosionsgefahr . Man hat sich mit seinem Fahrzeug möglichst weit von dem anderen Fahrzeug zu entfernen (sicherer Abstand) und darf keine elektrischen Schalter bedienen. Kein offenes Feuer .",
+   "answer_text": "Es handelt sich um das Bleib-weg-Signal, das von einem Fahrzeug gegeben wird, bei dem bestimmte gefährliche Güter oder radioaktive Stoffe frei werden oder drohen frei zu werden oder es besteht Explosionsgefahr. Man hat sich mit seinem Fahrzeug möglichst weit von dem anderen Fahrzeug zu entfernen (sicherer Abstand) und darf keine elektrischen Schalter bedienen. Kein offenes Feuer.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -2606,7 +2606,7 @@
    "number": 97,
    "topic": "schiffspapiere-sug-flaggenrecht",
    "question_text": "Welche behördlichen Veröffentlichungen für Wassersportler geben Ihnen rechtliche Informationen und Hinweise über das Verhalten auf Seeschifffahrtsstraßen?",
-   "answer_text": "\"Sicherheit auf dem Wasser , Leitfaden für Wassersportler\". \"Sicherheit im See- und Küstenbereich, Sorgfaltsregeln für Wassersportler\".",
+   "answer_text": "\"Sicherheit auf dem Wasser, Leitfaden für Wassersportler\". \"Sicherheit im See- und Küstenbereich, Sorgfaltsregeln für Wassersportler\".",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -2676,7 +2676,7 @@
    "number": 104,
    "topic": "marpol-verkehrsregeln",
    "question_text": "Was sind Sondergebiete im Sinne des MARPOL-Übereinkommens in Europa?",
-   "answer_text": "Ostsee, Nordsee und Mittelmeer .",
+   "answer_text": "Ostsee, Nordsee und Mittelmeer.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -2878,7 +2878,7 @@
    "number": 11,
    "topic": "ausruestung-allgemein",
    "question_text": "Wie viele Fender und Festmacherleinen sollten Sie mindestens an Bord haben?",
-   "answer_text": "4 Festmacherleinen und 4 Fender .",
+   "answer_text": "4 Festmacherleinen und 4 Fender.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -3318,7 +3318,7 @@
    "number": 62,
    "topic": "fuehren-einer-yacht",
    "question_text": "In welche technischen Einrichtungen/Ausrüstungen muss der Schiffsführer die Besatzung vor Reiseantritt unbedingt einweisen? Nennen Sie mindestens 6 Beispiele.",
-   "answer_text": "1. Ankergeschirr ,\n2. Lenzeinrichtung,\n3. Feuerlöscheinrichtungen,\n4. Motoranlage,\n5. Seeventile,\n6. UKW-Seefunkanlage,\n7. MOB-Taste von satellitengestützten Navigationsgerät (z. B. GPS),\n8. Seenotsignalmittel,\n9. Notrudereinrichtung.",
+   "answer_text": "1. Ankergeschirr,\n2. Lenzeinrichtung,\n3. Feuerlöscheinrichtungen,\n4. Motoranlage,\n5. Seeventile,\n6. UKW-Seefunkanlage,\n7. MOB-Taste von satellitengestützten Navigationsgerät (z. B. GPS),\n8. Seenotsignalmittel,\n9. Notrudereinrichtung.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -3388,7 +3388,7 @@
    "number": 6,
    "topic": "sicherheitsausruestung",
    "question_text": "Welche Kategorien können im Zusammenhang mit dem CE-Zeichen für Wassersportfahrzeuge vergeben werden?",
-   "answer_text": "1. A Hochsee,\n2. B Außerhalb von Küstengewässern,\n3. C Küstennahe Gewässer,\n4. D Geschützte Gewässer .",
+   "answer_text": "1. A Hochsee,\n2. B Außerhalb von Küstengewässern,\n3. C Küstennahe Gewässer,\n4. D Geschützte Gewässer.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -3518,7 +3518,7 @@
    "number": 51,
    "topic": "sicherheitsausruestung",
    "question_text": "Was gehört u. a. zur Sicherheitsausrüstung z. B. einer 10-m-Yacht? Nennen Sie mindestens 6 Ausrüstungsgegenstände.",
-   "answer_text": "1. Lenzpumpen und Pützen,\n2. Lecksicherungsmaterial,\n3. Feuerlöscher ,\n4. Werkzeuge und Ersatzteile,\n5. Seenotsignalmittel,\n6. Handlampen,\n7. Funkeinrichtung,\n8. Anker ,\n9. Erste-Hilfe-Ausrüstung,\n10. Radarreflektor und\n11. Rettungsmittel.",
+   "answer_text": "1. Lenzpumpen und Pützen,\n2. Lecksicherungsmaterial,\n3. Feuerlöscher,\n4. Werkzeuge und Ersatzteile,\n5. Seenotsignalmittel,\n6. Handlampen,\n7. Funkeinrichtung,\n8. Anker,\n9. Erste-Hilfe-Ausrüstung,\n10. Radarreflektor und\n11. Rettungsmittel.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -3568,7 +3568,7 @@
    "number": 56,
    "topic": "sicherheitsausruestung",
    "question_text": "Welche Seenotsignalmittel sollten Sie an Bord haben? Nennen Sie mindestens 6 Beispiele.",
-   "answer_text": "1. Handfackeln, rot,\n2. Handraketen, rot,\n3. Rauchfackeln oder Rauchtopf, orange,\n4. Signalpistole mit Munition,\n5. Seewasserfärber ,\n6. Signalflaggen N und C,\n7. Signallampe,\n8. Seenotfunkboje.",
+   "answer_text": "1. Handfackeln, rot,\n2. Handraketen, rot,\n3. Rauchfackeln oder Rauchtopf, orange,\n4. Signalpistole mit Munition,\n5. Seewasserfärber,\n6. Signalflaggen N und C,\n7. Signallampe,\n8. Seenotfunkboje.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -3818,7 +3818,7 @@
    "number": 87,
    "topic": "ankern",
    "question_text": "Welche Ankerarten finden überwiegend auf Sportbooten Verwendung? Nennen Sie 3.",
-   "answer_text": "1. Patentanker ,\n2. Stockanker (einklappbarer Stock),\n3. Draggen (klappbare Flunken),\n4. Pflugscharanker .",
+   "answer_text": "1. Patentanker,\n2. Stockanker (einklappbarer Stock),\n3. Draggen (klappbare Flunken),\n4. Pflugscharanker.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4141,7 +4141,7 @@
    "number": 39,
    "topic": "antriebsmaschine-betrieb-wartung",
    "question_text": "Der Dieselmotor Ihres Bootes startet nicht. Welche Teile der Kraftstoffanlage sollten überprüft werden?",
-   "answer_text": "1. Kraftstofffüllung,\n2. Kraftstoffabsperrhahn,\n3. Kraftstoffschläuche,\n4. Kraftstofffilter ,\n5. Kraftstoffpumpe.",
+   "answer_text": "1. Kraftstofffüllung,\n2. Kraftstoffabsperrhahn,\n3. Kraftstoffschläuche,\n4. Kraftstofffilter,\n5. Kraftstoffpumpe.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4151,7 +4151,7 @@
    "number": 40,
    "topic": "antriebsmaschine-betrieb-wartung",
    "question_text": "Der Benzinmotor Ihres Bootes startet nicht. Welche Teile der Kraftstoffanlage sollten überprüft werden?",
-   "answer_text": "1. Kraftstofffüllung,\n2. Kraftstoffabsperrhahn,\n3. Kraftstoffschläuche,\n4. Kraftstofffilter ,\n5. Kraftstoffpumpe,\n6. Vergaser .",
+   "answer_text": "1. Kraftstofffüllung,\n2. Kraftstoffabsperrhahn,\n3. Kraftstoffschläuche,\n4. Kraftstofffilter,\n5. Kraftstoffpumpe,\n6. Vergaser.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4161,7 +4161,7 @@
    "number": 41,
    "topic": "antriebsmaschine-betrieb-wartung",
    "question_text": "Welche Ursachen können zu einer Anzeige eines zu geringen Öldrucks führen?",
-   "answer_text": "1. Ein verstopftes Ölsieb (Ölwanne),\n2. ein zu geringer Ölstand,\n3. ein verstopfter Ölfilter ,\n4. eine defekte Ölpumpe,\n5. ein defektes Öldruckventil,\n6. ein defektes Anzeigegerät.",
+   "answer_text": "1. Ein verstopftes Ölsieb (Ölwanne),\n2. ein zu geringer Ölstand,\n3. ein verstopfter Ölfilter,\n4. eine defekte Ölpumpe,\n5. ein defektes Öldruckventil,\n6. ein defektes Anzeigegerät.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4181,7 +4181,7 @@
    "number": 43,
    "topic": "antriebsmaschine-betrieb-wartung",
    "question_text": "Welche Fehlerursachen kann eine schwarze Färbung der Auspuffgase haben?",
-   "answer_text": "Unvollständige Verbrennung durch:\n1. kalten Motor ,\n2. verschmutzten Luftfilter ,\n3. schlechte Kraftstoffqualität,\n4. verstellte Einspritzpumpe,\n5. Überlastung des Motors.",
+   "answer_text": "Unvollständige Verbrennung durch:\n1. kalten Motor,\n2. verschmutzten Luftfilter,\n3. schlechte Kraftstoffqualität,\n4. verstellte Einspritzpumpe,\n5. Überlastung des Motors.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4311,7 +4311,7 @@
    "number": 59,
    "topic": "antriebsmaschine-betrieb-wartung",
    "question_text": "Was könnte zu möglichen Motorschäden bis hin zum Kolbenfresser führen?",
-   "answer_text": "Zu wenig Kühlwasser, Dampfblasen im Kühlwasserschauglas, Kühlwassertemperatur zu hoch, zu niedriger oder stetig fallender Öldruck, zu wenig oder nicht geeignetes Öl, fallende Drehzahl, zitternde Nadel im Drehzahlmesser , klopfende Motorgeräusche.",
+   "answer_text": "Zu wenig Kühlwasser, Dampfblasen im Kühlwasserschauglas, Kühlwassertemperatur zu hoch, zu niedriger oder stetig fallender Öldruck, zu wenig oder nicht geeignetes Öl, fallende Drehzahl, zitternde Nadel im Drehzahlmesser, klopfende Motorgeräusche.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -4477,7 +4477,7 @@
    "number": 105,
    "topic": "manoever-hafen-see",
    "question_text": "Was ist vor Reisebeginn beim Seeklarmachen zu überprüfen und zu beachten? Nennen Sie mindestens 6 Beispiele.",
-   "answer_text": "1. Seetüchtigkeit der Yacht,\n2. Treibstoffvorrat,\n3. Navigationsunterlagen,\n4. Sicherheitseinweisung der Besatzung,\n5. Rettungsmittel,\n6. Seenotsignale,\n7. Trinkwasser- und Proviantvorräte,\n8. Funktionsfähigkeit des Motors,\n9. Funktionsfähigkeit der elektronischen Navigationsgeräte,\n10. Lenzeinrichtungen,\n11. Feuerlöscher ,\n12. Boots- und Personalpapiere.",
+   "answer_text": "1. Seetüchtigkeit der Yacht,\n2. Treibstoffvorrat,\n3. Navigationsunterlagen,\n4. Sicherheitseinweisung der Besatzung,\n5. Rettungsmittel,\n6. Seenotsignale,\n7. Trinkwasser- und Proviantvorräte,\n8. Funktionsfähigkeit des Motors,\n9. Funktionsfähigkeit der elektronischen Navigationsgeräte,\n10. Lenzeinrichtungen,\n11. Feuerlöscher,\n12. Boots- und Personalpapiere.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -5186,7 +5186,7 @@
    "number": 109,
    "topic": "manoever-schwerem-wetter",
    "question_text": "Welche Hilfsmittel können Sie einsetzen, um einen Überbordgefallenen an Deck zu bekommen?",
-   "answer_text": "Bewegliche (und gesicherte) Badeleiter , eventuell Großschot, beschwerte Trittschlinge, Rettungstalje, Unterfangen mit kleinem Segel, Bergegurt, Dingi.",
+   "answer_text": "Bewegliche (und gesicherte) Badeleiter, eventuell Großschot, beschwerte Trittschlinge, Rettungstalje, Unterfangen mit kleinem Segel, Bergegurt, Dingi.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -5196,7 +5196,7 @@
    "number": 124,
    "topic": "manoever-schwerem-wetter",
    "question_text": "Was ist vor Reisebeginn beim Seeklarmachen zu überprüfen und zu beachten? Nennen Sie mindestens 6 Beispiele.",
-   "answer_text": "1. Seetüchtigkeit der Yacht,\n2. Zahl und Zustand der Segel,\n3. Treibstoffvorrat,\n4. Navigationsunterlagen,\n5. Sicherheitseinweisung der Besatzung,\n6. Rettungsmittel,\n7. Seenotsignale,\n8. Trinkwasser- und Proviantvorräte,\n9. Funktionsfähigkeit des Motors,\n10. Funktionsfähigkeit der elektronischen Navigationsgeräte,\n11. Lenzeinrichtungen,\n12. Feuerlöscher ,\n13. Boots- und Personalpapiere,\n14. Betriebsfähigkeit der UKW-Seefunkanlage.",
+   "answer_text": "1. Seetüchtigkeit der Yacht,\n2. Zahl und Zustand der Segel,\n3. Treibstoffvorrat,\n4. Navigationsunterlagen,\n5. Sicherheitseinweisung der Besatzung,\n6. Rettungsmittel,\n7. Seenotsignale,\n8. Trinkwasser- und Proviantvorräte,\n9. Funktionsfähigkeit des Motors,\n10. Funktionsfähigkeit der elektronischen Navigationsgeräte,\n11. Lenzeinrichtungen,\n12. Feuerlöscher,\n13. Boots- und Personalpapiere,\n14. Betriebsfähigkeit der UKW-Seefunkanlage.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -5226,7 +5226,7 @@
    "number": 2,
    "topic": "allgemeine-begriffe",
    "question_text": "Was ist der Taupunkt?",
-   "answer_text": "Der Taupunkt ist die Temperatur , auf die Luft abgekühlt werden muss, damit sie mit Feuchtigkeit gesättigt ist. Es setzt Kondensation (Taubildung) ein.",
+   "answer_text": "Der Taupunkt ist die Temperatur, auf die Luft abgekühlt werden muss, damit sie mit Feuchtigkeit gesättigt ist. Es setzt Kondensation (Taubildung) ein.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -5444,7 +5444,7 @@
    "number": 97,
    "topic": "allgemeine-begriffe",
    "question_text": "Mit welchem Messinstrument wird an Bord die Windgeschwindigkeit gemessen?",
-   "answer_text": "Mit einem Anemometer .",
+   "answer_text": "Mit einem Anemometer.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -5737,7 +5737,7 @@
    "number": 31,
    "topic": "druckgebilde",
    "question_text": "In welchem Abstand werden Isobaren international dargestellt oder gezeichnet?",
-   "answer_text": "Im Abstand von 5 hPa oder im Abstand von 5 mbar .",
+   "answer_text": "Im Abstand von 5 hPa oder im Abstand von 5 mbar.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -6330,7 +6330,7 @@
    "number": 77,
    "topic": "wetterregeln",
    "question_text": "Wie ist Nebel definiert?",
-   "answer_text": "Sichtweite unter 1 000 Meter .",
+   "answer_text": "Sichtweite unter 1 000 Meter.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -6340,7 +6340,7 @@
    "number": 78,
    "topic": "wetterregeln",
    "question_text": "1. Wie entsteht Kaltwassernebel?\n2. Zu welcher Jahreszeit tritt diese Nebelart in europäischen Gewässern bevorzugt auf?",
-   "answer_text": "1. Warme und feuchte Luftmassen werden durch den kalten Untergrund (Meer) unter den Taupunkt abgekühlt.\n2. Überwiegend im Frühjahr .",
+   "answer_text": "1. Warme und feuchte Luftmassen werden durch den kalten Untergrund (Meer) unter den Taupunkt abgekühlt.\n2. Überwiegend im Frühjahr.",
    "question_images": [],
    "answer_images": [],
    "derivation": [
@@ -6366,7 +6366,7 @@
    "number": 79,
    "topic": "wetterregeln",
    "question_text": "1. Wie entsteht Warmwassernebel?\n2. Zu welcher Jahreszeit tritt diese Nebelart in europäischen Gewässern bevorzugt auf?",
-   "answer_text": "1. Kalte Luft strömt über warmes Wasser . Durch Verdunstung an der Wasseroberfläche kommt es bei hoher Differenz zwischen der Luft- und Wassertemperatur zur Feuchtesättigung.\n2. Überwiegend im Herbst.",
+   "answer_text": "1. Kalte Luft strömt über warmes Wasser. Durch Verdunstung an der Wasseroberfläche kommt es bei hoher Differenz zwischen der Luft- und Wassertemperatur zur Feuchtesättigung.\n2. Überwiegend im Herbst.",
    "question_images": [],
    "answer_images": [],
    "derivation": []
@@ -6506,7 +6506,7 @@
    "number": 91,
    "topic": "seegang",
    "question_text": "Wie verändert sich Seegang, wenn Wind und Meeresströmungen (z. B. Gezeitenstrom) entgegengesetzte Richtungen haben?",
-   "answer_text": "Die Wellen werden kürzer und steiler .",
+   "answer_text": "Die Wellen werden kürzer und steiler.",
    "question_images": [],
    "answer_images": [],
    "derivation": []

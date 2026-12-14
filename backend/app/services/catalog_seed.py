@@ -132,16 +132,14 @@ ANSWER_TEXT_FIXES = {
         ),
     ),
     ("seemannschaft_1", 121): (
-        ("Pulverlöscher , für", "Pulverlöscher, für"),
-        ("CO -Löscher , 2", "CO\u2082-Löscher,"),
+        ("CO -Löscher, 2", "CO\u2082-Löscher,"),
         (
             "CO -Löscher nicht im Schiffsinneren unterbringen 2",
             "CO\u2082-Löscher nicht im Schiffsinneren unterbringen",
         ),
     ),
     ("seemannschaft_2", 102): (
-        ("Pulverlöscher , für", "Pulverlöscher, für"),
-        ("CO -Löscher . 2", "CO\u2082-Löscher."),
+        ("CO -Löscher. 2", "CO\u2082-Löscher."),
         ("CO 2 -Löscher", "CO\u2082-Löscher"),
     ),
 }
