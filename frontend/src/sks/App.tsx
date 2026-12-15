@@ -27,10 +27,13 @@ import { useUserRefreshOnReturn } from './hooks/useUserRefreshOnReturn'
 import { useNavigationScroll } from './hooks/useNavigationScroll'
 import { registerBrowserDataCleanup, useAuthStore } from './store/authStore'
 import { forgetAllTideForms } from './hooks/useTideForm'
+import { forgetAllSavedRuns } from './savedRun'
 import { useMaintenanceStore } from './store/maintenanceStore'
 
-// SKS Lotse keeps the Kartenaufgaben's Formblatt in the browser; forgotten on logout and deletion.
+// SKS Lotse keeps the Kartenaufgaben's Formblatt and a practice run's position in the browser;
+// forgotten on logout and deletion.
 registerBrowserDataCleanup(forgetAllTideForms)
+registerBrowserDataCleanup(forgetAllSavedRuns)
 
 // Pages that are never prerendered (everything behind ProtectedRoute, whose prerender is just
 // "Lädt …") load on demand, so a visitor of the landing page doesn't download the admin, exam and

@@ -134,6 +134,7 @@ function MemberPractice({ subject, topicSlug }: TopicProps) {
             questions={data.questions}
             standings={data.standings}
             onGraded={onGraded}
+            resumeKey={`topic:${subject}/${topicSlug}`}
           />
           <TopicQuestionList
             questions={data.questions}
