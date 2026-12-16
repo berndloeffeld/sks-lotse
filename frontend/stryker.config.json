@@ -21,6 +21,7 @@
     "src/sks/hooks/useExam.ts",
     "src/sks/hooks/useChartAttempt.ts",
     "src/sks/hooks/useTideForm.ts",
+    "src/sks/savedRun.ts",
     "src/sks/hooks/useExamVariantUpdate.ts",
     "src/sks/hooks/useProgressSummary.ts",
     "src/sks/hooks/useNavigationScroll.ts",

@@ -101,6 +101,13 @@ export function PrivacyContent() {
           statt.
         </p>
         <p>
+          Damit eine Lernrunde nach einer abgelaufenen Sitzung dort weitergeht, wo sie stand, speichert während einer
+          Runde nur Ihr Browser (Sitzungsspeicher des geöffneten Tabs auf Ihrem Endgerät) deren Fragen, Ihre Position
+          darin, Ihre Selbsteinschätzungen dieser Runde und den Antworttext, den Sie gerade eingeben; das wird nicht an
+          uns übertragen. Es wird gelöscht, wenn die Runde endet oder Sie sie verlassen, wenn Sie sich abmelden oder Ihr
+          Konto löschen und spätestens, wenn Sie den Tab schließen.
+        </p>
+        <p>
           Wenn Sie die Probeprüfung nutzen, speichern wir zu jeder Prüfung die zufällig zusammengestellten Fragen, die
           von Ihnen eingegebenen Antworttexte, Ihre Selbsteinschätzung je Frage, Start-, Abgabe- und
           Bewertungszeitpunkt, die daraus berechnete Punktzahl, ob die Prüfung für Ihren Lernstand zählt und
@@ -242,7 +249,7 @@ export function PrivacyContent() {
         </p>
       </ProseSection>
 
-      <p className="text-xs text-ink-soft">Stand: 30. November 2026</p>
+      <p className="text-xs text-ink-soft">Stand: 15. Dezember 2026</p>
     </>
   )
 }
