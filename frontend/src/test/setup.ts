@@ -30,10 +30,14 @@ Element.prototype.scrollIntoView = () => {}
 window.scrollTo = () => {}
 
 // Node 25+ brings a global localStorage of its own, undefined unless started with --localstorage-file,
-// and it shadows jsdom's. Hand the tests jsdom's working one.
+// and it shadows jsdom's; its sessionStorage shadows jsdom's too and isn't a Storage (no
+// Storage.prototype to spy on). Hand the tests jsdom's working ones.
 const dom = (globalThis as { jsdom?: { window: Window } }).jsdom
 if (typeof window.localStorage === 'undefined' && dom) {
   Object.defineProperty(window, 'localStorage', { value: dom.window.localStorage, configurable: true })
+}
+if (dom && !(window.sessionStorage instanceof Storage)) {
+  Object.defineProperty(window, 'sessionStorage', { value: dom.window.sessionStorage, configurable: true })
 }
 
 // The Lotsen-Check screens ask GET /pricing for the check costs (checkLimits.ts). Tests start with

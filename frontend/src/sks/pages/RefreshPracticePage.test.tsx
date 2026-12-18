@@ -5,7 +5,8 @@ import { MemoryRouter } from 'react-router-dom'
 
 import type { Question, QuestionProgress, TopicProgress } from '../api/types'
 import { RefreshPracticePage } from './RefreshPracticePage'
-import { jsonResponse } from '../../test/fixtures'
+import { useAuthStore } from '../store/authStore'
+import { jsonResponse, makeUser } from '../../test/fixtures'
 
 function question(id: number, number: number): Question {
   return {
@@ -62,7 +63,11 @@ function renderPage() {
 }
 
 describe('RefreshPracticePage', () => {
-  afterEach(cleanup)
+  afterEach(() => {
+    cleanup()
+    window.sessionStorage.clear()
+    useAuthStore.setState({ user: null, isAuthenticated: false })
+  })
 
   it('plays the sent questions in order, although they are still gelernt', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
@@ -106,5 +111,78 @@ describe('RefreshPracticePage', () => {
     renderPage()
 
     expect(await screen.findByText('Navigation (unbekannt) – Nr. 4')).toBeInTheDocument()
+  })
+
+  describe('when the session runs out mid-run', () => {
+    async function gradeFirstQuestion() {
+      vi.stubGlobal('matchMedia', () => ({ matches: true }))
+      useAuthStore.setState({ user: makeUser({ id: 7 }), isAuthenticated: true, isLoading: false })
+      mockBackend([question(2, 9), question(1, 7)])
+      const view = renderPage()
+      const user = userEvent.setup()
+      await screen.findByText('Frage 9?')
+      await user.click(screen.getByRole('button', { name: 'Lösung anzeigen' }))
+      await user.click(screen.getByRole('radio', { name: 'Richtig' }))
+      await user.click(screen.getByRole('button', { name: 'Weiter' }))
+      await screen.findByText('Frage 7?')
+      await user.type(screen.getByRole('textbox'), 'Halb getippt')
+      return view
+    }
+
+    it('goes on where it stood after logging in again, though the server would draw new questions', async () => {
+      const view = await gradeFirstQuestion()
+
+      // The 401: the session is gone, ProtectedRoute takes the learner to the login page.
+      useAuthStore.setState({ user: null, isAuthenticated: false })
+      view.unmount()
+
+      useAuthStore.setState({ user: makeUser({ id: 7 }), isAuthenticated: true })
+      mockBackend([question(3, 11), question(4, 12)])
+      renderPage()
+
+      expect(await screen.findByText('Frage 7?')).toBeInTheDocument()
+      expect(screen.getByText('Frage 2 von 2')).toBeInTheDocument()
+      expect(screen.getByRole('textbox')).toHaveValue('Halb getippt')
+
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: 'Lösung anzeigen' }))
+      await user.click(screen.getByRole('radio', { name: 'Falsch' }))
+      await user.click(screen.getByRole('button', { name: 'Weiter' }))
+
+      // The round's summary counts the grading from before the login too.
+      expect(await screen.findByText('Runde beendet')).toBeInTheDocument()
+      expect(screen.getByText('Richtig').nextElementSibling).toHaveTextContent('1')
+      expect(window.sessionStorage.length).toBe(0)
+    })
+
+    it('starts a new run for another learner who logs in in the same tab', async () => {
+      const view = await gradeFirstQuestion()
+      useAuthStore.setState({ user: null, isAuthenticated: false })
+      view.unmount()
+
+      useAuthStore.setState({ user: makeUser({ id: 8 }), isAuthenticated: true })
+      mockBackend([question(3, 11)])
+      renderPage()
+
+      expect(await screen.findByText('Frage 11?')).toBeInTheDocument()
+    })
+
+    it('starts a new run when the learner left the old one while signed in', async () => {
+      const view = await gradeFirstQuestion()
+      view.unmount()
+
+      mockBackend([question(3, 11)])
+      renderPage()
+
+      expect(await screen.findByText('Frage 11?')).toBeInTheDocument()
+    })
+
+    it('keeps nothing of a guest', async () => {
+      mockBackend([question(3, 11)])
+      renderPage()
+
+      await screen.findByText('Frage 11?')
+      expect(window.sessionStorage.length).toBe(0)
+    })
   })
 })
