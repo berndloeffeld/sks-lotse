@@ -1266,7 +1266,53 @@
    "answer_text": "Statische Daten: ID, Rufzeichen, Länge und Breite des Schiffes u. a. Dynamische Daten (i. W. Sensordaten): UTC, Position, Heading, Kurs und Fahrt über Grund, ggf. Rate-of-turn, Fahrtstatus (z. B. Maschinenfahrzeug mit Fahrt durchs Wasser, Ankerlieger, manövrierbehindertes Fahrzeug). Reisebezogene Daten: Tiefgang, Zielort (Destinaton), ETA u. a.",
    "question_images": [],
    "answer_images": [],
-   "derivation": []
+   "derivation": [
+    {
+     "text": "AIS sendet drei Gruppen von Daten. Sie unterscheiden sich darin, wie oft sie sich ändern und woher sie kommen – **statische**, **dynamische** und **reisebezogene** Daten.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Statische Daten gehören zum Schiff und werden einmal beim Einbau des Geräts eingegeben. Dazu gehören die **ID** – die neunstellige Seefunkkennung MMSI, bei großen Schiffen auch die IMO-Nummer –, das **Rufzeichen** und der Name, **Länge und Breite** des Schiffes und u. a. der Schiffstyp.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Die MMSI ist die Nummer für die digitalen Systeme wie DSC und AIS. Das **Rufzeichen** ist der Name der Funkstelle im Sprechfunk und in den Schiffspapieren. Es wird vom Flaggenstaat vergeben, und seine ersten Zeichen zeigen das Land. Ein Schiff hat beides, deshalb sendet AIS **beide getrennt**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Dynamische Daten ändern sich laufend. Deshalb liefern sie die Sensoren an Bord automatisch – es sind im Wesentlichen **Sensordaten**.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Das GNSS (z. B. GPS) liefert die **Position** mit der **UTC**-Zeit, zu der sie galt, und daraus **Kurs und Fahrt über Grund** – wohin und wie schnell sich das Schiff tatsächlich bewegt.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Der Kreiselkompass liefert das **Heading** – die Richtung, in die der Bug zeigt. Bei Strom oder Wind weicht es vom Kurs über Grund ab.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Die **Rate-of-turn** ist die Drehrate in Grad pro Minute, also wie schnell das Schiff gerade dreht. Sie zeigt eine Kursänderung, bevor sie im Kurs über Grund zu sehen ist. Nicht jedes Schiff hat einen Sensor dafür, deshalb wird sie nur **ggf.** gesendet.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Den **Fahrtstatus** misst kein Sensor, die Besatzung stellt ihn ein – etwa Maschinenfahrzeug mit Fahrt durchs Wasser, Ankerlieger oder manövrierbehindertes Fahrzeug. Darum sind die dynamischen Daten nur „im Wesentlichen\" Sensordaten.",
+     "table": null,
+     "image": null
+    },
+    {
+     "text": "Reisebezogene Daten ändern sich mit jeder Reise. Die Besatzung gibt sie vor dem Auslaufen ein – den **Tiefgang**, den **Zielort** und die **ETA**, die voraussichtliche Ankunftszeit, u. a. auch die Gefahrgutklasse der Ladung.",
+     "table": null,
+     "image": null
+    }
+   ]
   },
   {
    "subject": "navigation",
