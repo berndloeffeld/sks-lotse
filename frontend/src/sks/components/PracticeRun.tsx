@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 import { trackEvent } from '../analytics'
@@ -16,6 +16,8 @@ import { RichText } from './RichText'
 import { SelfAssessment } from './SelfAssessment'
 import { buttonClass } from './buttonStyles'
 import { sectionHeading } from './headingStyles'
+import { forgetSavedRun, loadSavedRun, saveRun } from '../savedRun'
+import { useAuthStore } from '../store/authStore'
 
 type Phase = 'answer' | 'assess'
 
@@ -78,6 +80,9 @@ interface PracticeRunProps {
   // Without a login (ADR-0054): in catalog order, and the self-assessment only counts for this
   // round's summary; nothing is stored or sent — the Lotsen-Check only as a teaser, no report, no gauge.
   guest?: boolean
+  // A learner's run kept in this tab under this key (savedRun.ts), so it goes on where it stood
+  // after the session ran out and the learner logged in again.
+  resumeKey?: string
 }
 
 // The learning loop for one run (ADR-0023): read the question, optionally
@@ -93,13 +98,20 @@ export function PracticeRun({
   emptyState,
   exit = TOPIC_EXIT,
   guest = false,
+  resumeKey,
 }: PracticeRunProps) {
-  const [run, setRun] = useState(() => buildRun(questions, standings, keepLearned, keepOrder))
-  const [index, setIndex] = useState(0)
-  const [phase, setPhase] = useState<Phase>('answer')
-  const [note, setNote] = useState('')
-  const [tally, setTally] = useState<GradingOutcome[]>([])
-  const [newlyLearned, setNewlyLearned] = useState(0)
+  const userId = useAuthStore((state) => state.user?.id)
+  // Only a learner's run is kept: a guest's counts for nothing beyond the round anyway.
+  const savedKey = guest || userId === undefined ? undefined : resumeKey
+  const [saved] = useState(() =>
+    savedKey === undefined || userId === undefined ? null : loadSavedRun(savedKey, userId),
+  )
+  const [run, setRun] = useState(() => saved?.run ?? buildRun(questions, standings, keepLearned, keepOrder))
+  const [index, setIndex] = useState(saved?.index ?? 0)
+  const [phase, setPhase] = useState<Phase>(saved?.phase ?? 'answer')
+  const [note, setNote] = useState(saved?.note ?? '')
+  const [tally, setTally] = useState<GradingOutcome[]>(saved?.tally ?? [])
+  const [newlyLearned, setNewlyLearned] = useState(saved?.newlyLearned ?? 0)
   const [feedback, setFeedback] = useState('')
   // Whether a question just became gelernt, while its celebration runs.
   const [celebrating, setCelebrating] = useState(false)
@@ -122,6 +134,22 @@ export function PracticeRun({
       statusRef.current?.scrollIntoView?.({ block: 'nearest' })
     }
   }, [phase, index, run, guest])
+
+  // Kept after every step until the run ends; forgotten when it ends.
+  useEffect(() => {
+    if (savedKey === undefined || userId === undefined) return
+    if (index < run.length) saveRun(savedKey, { userId, run, index, phase, note, tally, newlyLearned })
+    else forgetSavedRun(savedKey)
+  }, [savedKey, userId, run, index, phase, note, tally, newlyLearned])
+
+  // Leaving the run while signed in (the way out, another page, another topic) ends it, so the next
+  // start is a new run. A run unmounted because the session ran out stays, to go on after the login.
+  useEffect(() => {
+    if (savedKey === undefined) return
+    return () => {
+      if (useAuthStore.getState().isAuthenticated) forgetSavedRun(savedKey)
+    }
+  }, [savedKey])
 
   const startRun = (includeLearned: boolean) => {
     setRun(buildRun(questions, standings, includeLearned || keepLearned, keepOrder))

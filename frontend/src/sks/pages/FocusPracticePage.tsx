@@ -34,6 +34,7 @@ export function FocusPracticePage() {
           keepOrder
           contextLabel={contextLabel}
           exit={EXIT}
+          resumeKey="focus"
         />
       )}
     </PageLayout>

@@ -556,3 +556,30 @@
         du Lion, die Bora von Nordosten über die Berge der Balkanküste in die Adria, die Etesien oder der Meltemi von
         Norden über die Ägäis. Der Scirocco weht aus der Sahara nach Norden über das Meer Richtung Sizilien und
         Italien.
+- subject: navigation
+  number: 109
+  answer_fingerprint: 591f384440f2
+  blocks:
+  - text: AIS sendet drei Gruppen von Daten. Sie unterscheiden sich darin, wie oft sie sich ändern und woher sie
+      kommen – **statische**, **dynamische** und **reisebezogene** Daten.
+  - text: Statische Daten gehören zum Schiff und werden einmal beim Einbau des Geräts eingegeben. Dazu gehören die
+      **ID** – die neunstellige Seefunkkennung MMSI, bei großen Schiffen auch die IMO-Nummer –, das **Rufzeichen**
+      und der Name, **Länge und Breite** des Schiffes und u. a. der Schiffstyp.
+  - text: Die MMSI ist die Nummer für die digitalen Systeme wie DSC und AIS. Das **Rufzeichen** ist der Name der
+      Funkstelle im Sprechfunk und in den Schiffspapieren. Es wird vom Flaggenstaat vergeben, und seine ersten Zeichen
+      zeigen das Land. Ein Schiff hat beides, deshalb sendet AIS **beide getrennt**.
+  - text: Dynamische Daten ändern sich laufend. Deshalb liefern sie die Sensoren an Bord automatisch – es sind im
+      Wesentlichen **Sensordaten**.
+  - text: Das GNSS (z. B. GPS) liefert die **Position** mit der **UTC**-Zeit, zu der sie galt, und daraus **Kurs und
+      Fahrt über Grund** – wohin und wie schnell sich das Schiff tatsächlich bewegt.
+  - text: Der Kreiselkompass liefert das **Heading** – die Richtung, in die der Bug zeigt. Bei Strom oder Wind weicht
+      es vom Kurs über Grund ab.
+  - text: Die **Rate-of-turn** ist die Drehrate in Grad pro Minute, also wie schnell das Schiff gerade dreht. Sie
+      zeigt eine Kursänderung, bevor sie im Kurs über Grund zu sehen ist. Nicht jedes Schiff hat einen Sensor
+      dafür, deshalb wird sie nur **ggf.** gesendet.
+  - text: Den **Fahrtstatus** misst kein Sensor, die Besatzung stellt ihn ein – etwa Maschinenfahrzeug mit Fahrt durchs
+      Wasser, Ankerlieger oder manövrierbehindertes Fahrzeug. Darum sind die dynamischen Daten nur „im Wesentlichen"
+      Sensordaten.
+  - text: Reisebezogene Daten ändern sich mit jeder Reise. Die Besatzung gibt sie vor dem Auslaufen ein – den
+      **Tiefgang**, den **Zielort** und die **ETA**, die voraussichtliche Ankunftszeit, u. a. auch die Gefahrgutklasse
+      der Ladung.
