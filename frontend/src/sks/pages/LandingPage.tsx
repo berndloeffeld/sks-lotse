@@ -12,6 +12,7 @@ import { HeroBand } from '../components/HeroBand'
 import { HeroSampleQuestion } from '../components/HeroSampleQuestion'
 import { LegalFooter } from '../components/LegalFooter'
 import { LoginForm } from '../components/LoginForm'
+import { LotseDemo } from '../components/LotseDemo'
 import { SignupBonusNote } from '../components/SignupBonusNote'
 import { MainNav } from '../components/MainNav'
 import { MobileTabBar } from '../components/MobileTabBar'
@@ -61,6 +62,7 @@ const SCREENSHOTS = [
     text: 'Du bewertest dich selbst: richtig, teilweise richtig oder falsch. Auf Wunsch schlägt dir der Lotsen-Check per KI eine Bewertung vor – die Entscheidung bleibt bei dir.',
     alt: 'Screenshot: Auswahl Richtig, Teilweise richtig, Falsch und darunter die Schaltfläche „Antwort vom Lotsen bewerten lassen“ mit dem Hinweis „Die KI schlägt dir eine Bewertung vor · 1 Token“ und einem KI-Band.',
     wide: false,
+    demo: true,
   },
   {
     src: '/screenshots/lernstand.png',
@@ -105,10 +107,22 @@ const EXAM_SCREENSHOTS = [
 
 const HERO_CTA = `lg:mt-10 ${buttonClass('secondary', { tone: 'dark' })}`
 
-function ScreenshotList({ items, className }: { items: typeof SCREENSHOTS; className: string }) {
+interface Screenshot {
+  src: string
+  width: number
+  height: number
+  title: string
+  text: string
+  alt: string
+  wide: boolean
+  // Below `lg`, LotseDemo plays in the screenshot's place: there the hero leaves it out.
+  demo?: boolean
+}
+
+function ScreenshotList({ items, className }: { items: Screenshot[]; className: string }) {
   return (
     <div className={`${className} flex flex-col gap-14`}>
-      {items.map(({ src, width, height, title, text, alt, wide }) => (
+      {items.map(({ src, width, height, title, text, alt, wide, demo }) => (
         <figure
           key={src}
           className={`flex flex-col gap-4 ${wide ? '' : 'sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-center sm:gap-8'}`}
@@ -119,8 +133,13 @@ function ScreenshotList({ items, className }: { items: typeof SCREENSHOTS; class
             height={height}
             alt={alt}
             loading="lazy"
-            className="h-auto w-full border border-border sm:order-2"
+            className={`h-auto w-full border border-border sm:order-2 ${demo ? 'hidden lg:block' : ''}`}
           />
+          {demo ? (
+            <div className="border border-border sm:order-2 lg:hidden">
+              <LotseDemo />
+            </div>
+          ) : null}
           <figcaption className="flex flex-col gap-1 sm:order-1">
             <span className="font-serif text-xl text-primary">{title}</span>
             <span className="text-sm leading-relaxed text-ink-soft">{text}</span>
