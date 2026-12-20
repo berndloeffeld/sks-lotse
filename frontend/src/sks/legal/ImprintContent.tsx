@@ -33,15 +33,6 @@ export function ImprintContent() {
         </p>
       </ProseSection>
 
-      <ProseSection title="Haftung für Inhalte">
-        <p>
-          Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen
-          Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet,
-          übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf
-          eine rechtswidrige Tätigkeit hinweisen.
-        </p>
-      </ProseSection>
-
       <ProseSection title="Haftung für Links">
         <p>
           Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb

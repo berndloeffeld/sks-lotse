@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react'
 import { Link } from 'react-router-dom'
 
-import { trackLandingClick, trackSignupClick, type LandingSection, type LandingTarget } from '../analytics'
+import { trackEvent, trackLandingClick, trackSignupClick, type LandingSection, type LandingTarget } from '../analytics'
 
 import { chartExercisesForGuests } from '../chartCatalog'
 import { BAND_CONTENT as CONTENT, Columns } from '../components/Bands'
@@ -18,6 +18,7 @@ import { MainNav } from '../components/MainNav'
 import { MobileTabBar } from '../components/MobileTabBar'
 import { ShareLinks } from '../components/ShareLinks'
 import { FAQ } from '../faq'
+import { useCheckLimits } from '../hooks/useCheckLimits'
 import { HOME_TITLE, useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useSectionSeen } from '../hooks/useSectionSeen'
 import { useAuthStore } from '../store/authStore'
@@ -196,9 +197,9 @@ function ChartExercisesPreview({ track }: { track: boolean }) {
     >
       <div className="flex flex-wrap items-center gap-3">
         <ChartDividersIcon className="size-8 text-primary" />
-        <h3 id="kartenaufgaben" className="font-serif text-2xl text-primary">
+        <h2 id="kartenaufgaben" className="font-serif text-3xl text-primary">
           Kartenaufgaben
-        </h3>
+        </h2>
         <span className="rounded-tile bg-accent-strong px-2 py-0.5 font-mono text-xs tracking-wide text-surface uppercase">
           {open ? 'Neu' : 'Vorschau · bald verfügbar'}
         </span>
@@ -218,7 +219,7 @@ function ChartExercisesPreview({ track }: { track: boolean }) {
       <Columns className="mt-8 sm:grid-cols-3">
         {CHART_FEATURES.map(([title, text]) => (
           <div key={title} className="flex flex-col gap-2">
-            <h4 className="font-serif text-xl leading-snug text-primary">{title}</h4>
+            <h3 className="font-serif text-xl leading-snug text-primary">{title}</h3>
             <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
           </div>
         ))}
@@ -246,6 +247,7 @@ export function LandingPage() {
   // of the sign-up form.
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
   const track = !isAuthenticated
+  const { signupBonusTokens } = useCheckLimits()
   const examRef = useSectionSeen<HTMLDivElement>('landing_section_seen', 'exam', track)
 
   return (
@@ -253,7 +255,7 @@ export function LandingPage() {
       {isAuthenticated ? <Header homeTo="/learn" nav={<MainNav />} /> : <Header />}
 
       <main className="flex-1">
-        <HeroBand className="pt-14 pb-36 sm:pt-20 sm:pb-44">
+        <HeroBand className="pt-10 pb-24 sm:pt-20 sm:pb-44">
           {/* What SKS Lotse promises beside one official question to try right away: the card is the
               page's first invitation, sign-up the second (ADR-0054). On a phone the card comes right
               after the promise, before the buttons, so it shows on the first screen. */}
@@ -265,13 +267,12 @@ export function LandingPage() {
                 Lerne die SKS-Theorie, bis du sie wirklich kannst
               </h1>
               <p className="mt-4 text-surface-alt sm:mt-6 sm:text-lg">
-                Die SKS App mit allen Originalfragen des amtlichen Fragenkatalogs, online in eigenen Worten beantwortet
-                wie in der Prüfung. Mit Konto merkt sich SKS Lotse, was du vergisst, und fragt es rechtzeitig wieder ab,
-                bis es wirklich sitzt.
+                Die SKS App mit allen Originalfragen des amtlichen Fragenkatalogs. Online üben: kostenlos, ohne
+                Anmeldung, ohne Werbung.
               </p>
             </div>
             <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-              <HeroSampleQuestion track={track} />
+              <HeroSampleQuestion guest={track} />
             </div>
             <div className="flex flex-col items-start lg:self-start">
               {isAuthenticated ? (
@@ -297,54 +298,27 @@ export function LandingPage() {
           </div>
         </HeroBand>
 
-        <TrackedSection name="features" track={track} className={`${CONTENT} py-16`}>
-          <h2 className="sr-only">So funktioniert&apos;s</h2>
+        <TrackedSection name="why" track={track} className={`${CONTENT} pt-16`}>
+          <h2 className="sr-only">Warum SKS Lotse?</h2>
           <Columns>
             {[
+              ['Freitext', 'So wie in der echten Prüfung – kein Rätselraten zwischen vorgegebenen Antworten.'],
               [
-                'Originalfragen üben',
-                'Online lernen mit allen Fragen aus dem amtlichen SKS-Fragenkatalog – wahlweise für „Segeln und Motor“ oder nur „Motor“, genau wie in der Theorieprüfung.',
+                'App ohne Store',
+                'Die SKS App läuft direkt im Browser auf Handy, Tablet oder Computer. Leg sie auf deinen Startbildschirm, dann öffnet sie sich wie eine App.',
               ],
               [
-                'Mit der amtlichen Antwort vergleichen',
-                'Überleg dir deine Antwort in eigenen Worten und vergleiche sie mit der amtlichen Antwort.',
-              ],
-              [
-                'Selbst bewerten',
-                'Richtig, teilweise richtig oder falsch: Mit Konto bestimmt deine Einschätzung, welche Fragen du wiederholst, bis du sie sicher kannst.',
+                'Offener Katalog',
+                'Alle Fragen und amtlichen Antworten des Katalogs stehen offen – zum Üben auch ohne Anmeldung.',
               ],
             ].map(([title, text]) => (
               <div key={title} className="flex flex-col gap-6">
-                <h3 className="font-serif text-2xl leading-snug text-primary">{title}</h3>
+                <h3 className="font-serif text-2xl text-primary">{title}</h3>
                 <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
               </div>
             ))}
           </Columns>
         </TrackedSection>
-
-        <section className="bg-primary py-16 text-surface">
-          <div className={CONTENT}>
-            <h2 className="sr-only">Warum SKS Lotse?</h2>
-            <Columns>
-              {[
-                ['Freitext', 'So wie in der echten Prüfung – kein Rätselraten zwischen vorgegebenen Antworten.'],
-                [
-                  'App ohne Store',
-                  'Die SKS App läuft direkt im Browser auf Handy, Tablet oder Computer. Leg sie auf deinen Startbildschirm, dann öffnet sie sich wie eine App.',
-                ],
-                [
-                  'Offener Katalog',
-                  'Alle Fragen und amtlichen Antworten des Katalogs stehen offen – zum Üben auch ohne Anmeldung.',
-                ],
-              ].map(([title, text]) => (
-                <div key={title} className="flex flex-col gap-6">
-                  <h3 className="font-serif text-2xl">{title}</h3>
-                  <p className="text-sm leading-relaxed text-surface-alt">{text}</p>
-                </div>
-              ))}
-            </Columns>
-          </div>
-        </section>
 
         <TrackedSection name="app" track={track} className={`${CONTENT} py-16`}>
           <h2 className="font-serif text-3xl text-primary">Ein Blick in die App</h2>
@@ -352,9 +326,40 @@ export function LandingPage() {
             So sieht das Lernen in SKS Lotse aus – Screenshots aus der App.
           </p>
           <ScreenshotList items={SCREENSHOTS} className="mt-10" />
+        </TrackedSection>
 
+        <section className="bg-primary py-14 text-surface">
+          <div className={`${CONTENT} flex flex-col items-start gap-6`}>
+            <div>
+              <h2 className="font-serif text-3xl">Am besten gleich ausprobieren</h2>
+              <p className="mt-3 max-w-xl text-sm text-surface-alt">
+                Such dir ein Thema aus und leg los. Alle Fragen stehen offen, auch ohne Anmeldung.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              <Link
+                to="/learn"
+                onClick={landingClick(track, 'app_learn')}
+                className={buttonClass('primary', { tone: 'dark' })}
+              >
+                Jetzt Fragen üben
+              </Link>
+              {isAuthenticated ? null : (
+                <a
+                  href="#anmelden"
+                  onClick={() => trackSignupClick('landing_app')}
+                  className={buttonClass('tertiary', { tone: 'dark' })}
+                >
+                  Oder kostenlos anmelden
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <div className={`${CONTENT} pt-16`}>
           <div ref={examRef}>
-            <h3 className="mt-20 font-serif text-2xl text-primary">Probeprüfung</h3>
+            <h2 className="font-serif text-3xl text-primary">Probeprüfung</h2>
             <p className="mt-3 max-w-xl text-sm text-ink-soft">
               Der erste Teil der schriftlichen Prüfung unter realistischen Bedingungen: ein kompletter Fragebogen,
               danach Auswertung und Statistik in deinem Profil.
@@ -363,7 +368,7 @@ export function LandingPage() {
           </div>
 
           <ChartExercisesPreview track={track} />
-        </TrackedSection>
+        </div>
 
         <TrackedSection name="catalog" track={track} className={`${CONTENT} py-16`}>
           <h2 className="font-serif text-3xl text-primary">Der amtliche SKS-Fragenkatalog</h2>
@@ -428,18 +433,22 @@ export function LandingPage() {
         <TrackedSection name="faq" track={track} className={`${CONTENT} py-16`}>
           <h2 className="font-serif text-3xl text-primary">Häufige Fragen</h2>
           <p className="mt-3 max-w-xl text-sm text-ink-soft">Ein paar Antworten auf Fragen, die uns oft erreichen.</p>
-          <div className="mt-10 flex flex-col gap-8">
+          <div className="mt-8 border-t border-border">
             {LANDING_FAQ.map(({ id, question, answer }) => (
-              <div key={id} className="flex flex-col gap-2">
-                <h3 className="font-serif text-xl text-primary">
-                  <Link to={`/faq#${id}`} onClick={landingClick(track, 'faq_entry')} className="hover:underline">
-                    {question}
-                  </Link>
-                </h3>
-                <p className="text-sm leading-relaxed text-ink-soft">
+              <details
+                key={id}
+                className="border-b border-border py-4"
+                onToggle={(event) => {
+                  if (track && event.currentTarget.open) trackEvent('landing_faq_opened', { question: id })
+                }}
+              >
+                <summary className="cursor-pointer text-primary">
+                  <h3 className="inline font-serif text-lg">{question}</h3>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-ink-soft">
                   <FaqAnswer answer={answer} linkClassName="underline hover:text-primary" />
                 </p>
-              </div>
+              </details>
             ))}
           </div>
           <Link
@@ -457,9 +466,12 @@ export function LandingPage() {
               <h2 className="font-serif text-3xl">Jetzt loslegen</h2>
               <dl className="flex flex-col gap-3 text-sm text-surface-alt">
                 {[
-                  ['Ohne Anmeldung', 'alle Fragen frei üben, ohne Lernstand'],
-                  ['Anmeldung', 'per Login-Code, ohne Passwort'],
-                  ['Fortschritt', 'wird in deinem Konto gespeichert'],
+                  ['Dranbleiben', 'SKS Lotse fragt dich rechtzeitig wieder ab, bis es sitzt'],
+                  ['Lernstand', 'auf Handy, Tablet und Computer derselbe'],
+                  ['Probeprüfung', '30 Fragen in 90 Minuten, mit Auswertung nach Fach'],
+                  ...(isAuthenticated || signupBonusTokens === 0
+                    ? []
+                    : [['Geschenkt', `${signupBonusTokens ?? ''} Tokens für den Lotsen-Check`.trim()]]),
                   ['Kosten', 'kostenlos, Erweiterungen optional'],
                 ].map(([term, detail]) => (
                   <div key={term}>

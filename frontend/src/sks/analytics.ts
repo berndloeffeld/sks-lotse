@@ -58,6 +58,8 @@ export function trackEvent(name: string, data?: Record<string, string | number>)
 export type SignupPlace =
   | 'header'
   | 'landing_hero'
+  | 'landing_sample'
+  | 'landing_app'
   | 'learn'
   | 'practice_grading'
   | 'practice_summary'
@@ -74,17 +76,18 @@ export function trackSignupClick(place: SignupPlace) {
 }
 
 // Where a guest goes from the landing page, sent with landing_link_clicked: which of its links is
-// taken at all. Signing up from its hero counts as signup_cta_clicked (place landing_hero) instead.
+// taken at all. Its invitations to sign up count as signup_cta_clicked (the landing_ places) instead.
 export type LandingTarget =
   | 'hero_guest'
   | 'sample_topic'
+  | 'sample_learn'
+  | 'app_learn'
   | 'charts'
   | 'catalog_learn'
   | 'learning_method'
   | 'faq'
   | 'exam_process'
   | 'pricing'
-  | 'faq_entry'
   | 'faq_all'
 
 export function trackLandingClick(target: LandingTarget) {
@@ -92,4 +95,4 @@ export function trackLandingClick(target: LandingTarget) {
 }
 
 // The landing page's sections, in page order, sent with landing_section_seen: how far guests read.
-export type LandingSection = 'features' | 'app' | 'exam' | 'charts' | 'catalog' | 'pricing' | 'faq' | 'signup'
+export type LandingSection = 'why' | 'app' | 'exam' | 'charts' | 'catalog' | 'pricing' | 'faq' | 'signup'
