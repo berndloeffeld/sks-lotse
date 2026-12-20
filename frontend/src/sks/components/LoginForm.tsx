@@ -51,6 +51,7 @@ export function LoginForm({ tone = 'light' }: LoginFormProps) {
     // else went wrong (network, malformed input).
     await run(async () => {
       await apiClient.post('/auth/otp/request', { email })
+      trackEvent('login_code_requested')
       setStep('code')
     }, 'Der Code konnte nicht angefordert werden. Bitte E-Mail-Adresse prüfen.')
   }

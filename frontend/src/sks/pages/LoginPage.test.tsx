@@ -57,6 +57,22 @@ describe('LoginPage', () => {
     expect(await screen.findByText('Learn page')).toBeInTheDocument()
   })
 
+  it('counts the requested code and the login, without the address', async () => {
+    const track = vi.fn()
+    window.umami = { track }
+    stubLoginApi()
+
+    renderLoginPage()
+    await logIn(userEvent.setup())
+
+    expect(await screen.findByText('Learn page')).toBeInTheDocument()
+    expect(track.mock.calls).toEqual([
+      ['login_code_requested', undefined],
+      ['login', undefined],
+    ])
+    delete window.umami
+  })
+
   it('goes back to the page the login was asked for', async () => {
     const user = userEvent.setup()
     stubLoginApi()

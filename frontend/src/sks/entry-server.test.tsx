@@ -12,7 +12,7 @@ describe('entry-server render', () => {
     const html = render('/')
 
     expect(html).toContain('Lerne die SKS-Theorie, bis du sie wirklich kannst')
-    expect(html).toContain('Originalfragen üben')
+    expect(html).toContain('Am besten gleich ausprobieren')
     expect(html).toContain('href="/imprint"')
     expect(html).toContain('href="/privacy"')
     // Logged-out state: the sign-up form, not the "already logged in" link.
