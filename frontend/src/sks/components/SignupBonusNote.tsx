@@ -2,7 +2,8 @@ import { useCheckLimits } from '../hooks/useCheckLimits'
 import { HelmIcon } from './icons/FeatureIcons'
 
 // Under the landing page's hero button: a new account starts with the signup bonus (ADR-0043).
-// Only there, not in the login form, which returning learners use too. The number comes from
+// Not in the login form, which returning learners use too; the landing page names the bonus once more
+// beside it. The number comes from
 // GET /pricing; until it has answered (the prerendered landing page) the note says the same
 // without it, and with a bonus of 0 there is nothing to say.
 export function SignupBonusNote() {

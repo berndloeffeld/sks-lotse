@@ -35,6 +35,7 @@ export function FocusPracticePage() {
           contextLabel={contextLabel}
           exit={EXIT}
           resumeKey="focus"
+          mode="focus"
         />
       )}
     </PageLayout>

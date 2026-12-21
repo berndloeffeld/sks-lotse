@@ -1,5 +1,6 @@
 import { Link, useSearchParams } from 'react-router-dom'
 
+import { trackEvent } from '../analytics'
 import { apiClient } from '../api/client'
 import type { RefreshSummary } from '../api/types'
 import { topicQuestions, topicsBySubject, type GuestCatalog } from '../catalog'
@@ -45,7 +46,11 @@ function LearnContent() {
   const modes = learnModes(useAuthStore((state) => state.user?.can_use_chart_exercises ?? false))
   const requested = searchParams.get('modus')
   const mode = modes.find((candidate) => candidate === requested) ?? 'topic'
-  const selectMode = (next: LearnMode) => setSearchParams(next === 'topic' ? {} : { modus: next }, { replace: true })
+  const selectMode = (next: LearnMode) => {
+    // Umami lists a tab change only as another view of /learn, without saying which tab.
+    if (next !== mode) trackEvent('learn_tab_opened', { mode: next })
+    setSearchParams(next === 'topic' ? {} : { modus: next }, { replace: true })
+  }
 
   // The Auffrischen counts; a failed request reads as "nothing to do".
   const refresh = useApiQuery('refresh-summary', () => apiClient.get<RefreshSummary>('/progress/refresh/summary'))

@@ -209,6 +209,8 @@ describe('LearnPage', () => {
   })
 
   it('opens on the topic list and switches modes, keeping the mode in the URL', async () => {
+    const track = vi.fn()
+    vi.stubGlobal('umami', { track })
     const user = userEvent.setup()
     useAuthStore.setState({ user: makeUser(), isAuthenticated: true, isLoading: false })
     vi.stubGlobal(
@@ -234,6 +236,13 @@ describe('LearnPage', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Nach Thema' }))
     expect(await screen.findByText('Ankern')).toBeInTheDocument()
+
+    // A click on the tab already open changes nothing, so it isn't counted.
+    await user.click(screen.getByRole('tab', { name: 'Nach Thema' }))
+    expect(track.mock.calls).toEqual([
+      ['learn_tab_opened', { mode: 'refresh' }],
+      ['learn_tab_opened', { mode: 'topic' }],
+    ])
   })
 
   it('has the Probeprüfung as a fourth tab with the Kartenaufgaben, and only then', async () => {

@@ -68,6 +68,8 @@ describe('FocusPracticePage', () => {
 
   it('plays the questions in the order the server sent, across topics', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const track = vi.fn()
+    vi.stubGlobal('umami', { track })
     // Wetterkunde first although Navigation would sort first — and no shuffling.
     const fetchMock = mockBackend([question(2, 9, 'wetterkunde', 'wind'), question(1, 7, 'navigation', 'ankern')])
     renderPage()
@@ -80,6 +82,7 @@ describe('FocusPracticePage', () => {
 
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Lösung anzeigen' }))
+    expect(track).toHaveBeenCalledWith('answer_revealed', { mode: 'focus' })
     await user.click(screen.getByRole('radio', { name: 'Richtig' }))
     await user.click(screen.getByRole('button', { name: 'Weiter' }))
 
