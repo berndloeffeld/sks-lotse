@@ -42,6 +42,7 @@ export function RefreshPracticePage() {
           contextLabel={contextLabel}
           exit={EXIT}
           resumeKey="refresh"
+          mode="refresh"
         />
       )}
     </PageLayout>
