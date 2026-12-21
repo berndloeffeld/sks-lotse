@@ -6,12 +6,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import samples from '../data/landing_samples.gen.json'
 import { HeroSampleQuestion } from './HeroSampleQuestion'
 
-const [first, second] = samples.questions
+// The first sample is the demo's.
+const [demo, first, second] = samples.questions
 
-function renderSample(track = true) {
+function renderSample(guest = true) {
   return render(
     <MemoryRouter>
-      <HeroSampleQuestion track={track} />
+      <HeroSampleQuestion guest={guest} />
     </MemoryRouter>,
   )
 }
@@ -28,13 +29,13 @@ describe('HeroSampleQuestion', () => {
     delete window.umami
   })
 
-  it('starts with the first sample, word for word from the export', () => {
+  it('starts with the sample that follows the demo, word for word from the export', () => {
     renderSample()
 
     expect(screen.getByRole('article', { name: 'Beispielfrage' })).toHaveTextContent(first.question_text)
     // Not a heading: it would lead the landing page's outline.
     expect(screen.queryByRole('heading', { name: first.question_text })).not.toBeInTheDocument()
-    expect(screen.getByText(/Probier’s aus · Schifffahrtsrecht · Nr/)).toHaveTextContent(`Nr. ${first.number}`)
+    expect(screen.getByText(/Frage 1 von 4 · Wetterkunde · Nr/)).toHaveTextContent(`Nr. ${first.number}`)
     expect(screen.queryByText(first.answer_text)).not.toBeInTheDocument()
   })
 
@@ -43,10 +44,10 @@ describe('HeroSampleQuestion', () => {
     window.umami = { track }
     renderSample()
 
-    await userEvent.type(screen.getByLabelText('Deine Antwort'), 'Peilung steht')
+    await userEvent.type(screen.getByLabelText('Deine Antwort'), 'Bewegte Luft')
     await userEvent.click(screen.getByRole('button', { name: 'Lösung anzeigen' }))
     expect(track).toHaveBeenLastCalledWith('landing_sample_revealed', undefined)
-    expect(screen.getByText('Peilung steht')).toBeInTheDocument()
+    expect(screen.getByText('Bewegte Luft')).toBeInTheDocument()
     expect(screen.getByText(first.answer_text)).toBeInTheDocument()
 
     await userEvent.click(screen.getByRole('radio', { name: 'Teilweise richtig' }))
@@ -76,27 +77,78 @@ describe('HeroSampleQuestion', () => {
     expect(screen.getByText(first.answer_text)).toBeInTheDocument()
   })
 
-  it('offers the next sample with a fresh answer field, and wraps around', async () => {
+  it('goes on to the next question with a fresh answer field, then sums up the round', async () => {
+    const track = vi.fn()
+    window.umami = { track }
     renderSample()
     await answerAndGrade('irgendwas', 'Richtig')
-    await userEvent.click(screen.getByRole('button', { name: 'Andere Beispielfrage' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Nächste Frage' }))
 
-    expect(screen.getByText(second.question_text)).toBeInTheDocument()
+    const card = screen.getByRole('article', { name: 'Beispielfrage' })
+    expect(card).toHaveTextContent(`Frage 2 von 4`)
+    expect(card).toHaveTextContent(second.question_text)
+    expect(card).toHaveFocus()
     expect(screen.getByLabelText('Deine Antwort')).toHaveValue('')
 
-    for (let i = 1; i < samples.questions.length; i++) {
-      await answerAndGrade('', 'Richtig')
-      await userEvent.click(screen.getByRole('button', { name: 'Andere Beispielfrage' }))
-    }
-    expect(screen.getByText(first.question_text)).toBeInTheDocument()
+    await answerAndGrade('', 'Falsch')
+    await userEvent.click(screen.getByRole('button', { name: 'Nächste Frage' }))
+    await answerAndGrade('', 'Richtig')
+    await userEvent.click(screen.getByRole('button', { name: 'Nächste Frage' }))
+    // The demo's question comes last.
+    expect(card).toHaveTextContent(demo.question_text)
+    await answerAndGrade('', 'Teilweise richtig')
+    expect(screen.queryByRole('button', { name: 'Nächste Frage' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Ergebnis ansehen' }))
+
+    expect(track).toHaveBeenLastCalledWith('landing_sample_round_completed', undefined)
+    expect(card).toHaveTextContent('4 Fragen geschafft')
+    expect(screen.getAllByRole('definition').map((d) => d.textContent)).toEqual(['2', '1', '1'])
+
+    const signup = screen.getByRole('link', { name: 'Kostenloses Konto anlegen' })
+    expect(signup).toHaveAttribute('href', '#anmelden')
+    await userEvent.click(signup)
+    expect(track).toHaveBeenLastCalledWith('signup_cta_clicked', { place: 'landing_sample' })
+    const learn = screen.getByRole('link', { name: 'Ohne Anmeldung weiterüben' })
+    expect(learn).toHaveAttribute('href', '/learn')
+    await userEvent.click(learn)
+    expect(track).toHaveBeenLastCalledWith('landing_link_clicked', { target: 'sample_learn' })
+  })
+
+  it('turns the demo into the question, ready to write', async () => {
+    const track = vi.fn()
+    window.umami = { track }
+    renderSample()
+    expect(screen.getByRole('article', { name: 'Beispiel für den Lotsen-Check' })).toHaveTextContent(demo.question_text)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Selbst probieren' }))
+    expect(track).toHaveBeenLastCalledWith('landing_demo_tried', undefined)
+    expect(screen.queryByRole('article', { name: 'Beispiel für den Lotsen-Check' })).not.toBeInTheDocument()
+    expect(screen.getByRole('article', { name: 'Beispielfrage' })).not.toHaveClass('lg:hidden')
+    expect(screen.getByLabelText('Deine Antwort')).toHaveFocus()
+  })
+
+  it('opens the answer field on a phone only on request', async () => {
+    renderSample()
+    const field = screen.getByLabelText('Deine Antwort')
+    expect(field.closest('div')).toHaveClass('hidden')
+
+    await userEvent.click(screen.getByRole('button', { name: 'Antwort lieber aufschreiben' }))
+    expect(field.closest('div')).not.toHaveClass('hidden')
+    expect(field).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Antwort lieber aufschreiben' })).not.toBeInTheDocument()
   })
 
   it('counts nothing when told not to (a logged-in visitor)', async () => {
     const track = vi.fn()
     window.umami = { track }
     renderSample(false)
-    await answerAndGrade('x', 'Richtig')
-    await userEvent.click(screen.getByRole('link', { name: /Alle Fragen zu/ }))
+    await userEvent.click(screen.getByRole('button', { name: 'Selbst probieren' }))
+    for (const step of ['Nächste Frage', 'Nächste Frage', 'Nächste Frage', 'Ergebnis ansehen']) {
+      await answerAndGrade('x', 'Richtig')
+      await userEvent.click(screen.getByRole('button', { name: step }))
+    }
+    expect(screen.queryByRole('link', { name: 'Kostenloses Konto anlegen' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Weiter lernen' })).toHaveAttribute('href', '/learn')
     expect(track).not.toHaveBeenCalled()
   })
 })

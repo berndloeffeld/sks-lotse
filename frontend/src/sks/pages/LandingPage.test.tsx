@@ -30,19 +30,35 @@ describe('LandingPage', () => {
 
     for (const [name, target] of [
       ['Oder gleich ohne Anmeldung alle Fragen üben', 'hero_guest'],
+      ['Jetzt Fragen üben', 'app_learn'],
       ['Alle Fragen nach Themen, frei zum Üben', 'catalog_learn'],
       ['Lernen wie mit Karteikarten: die Lernmethode', 'learning_method'],
       ['Mehr zum Fragenkatalog in den häufigen Fragen', 'faq'],
       ['So läuft die SKS-Prüfung ab', 'exam_process'],
-      ['Kann ich auch ohne Anmeldung lernen?', 'faq_entry'],
       ['Alle Fragen ansehen →', 'faq_all'],
     ]) {
       await userEvent.click(screen.getByRole('link', { name }))
       expect(track).toHaveBeenLastCalledWith('landing_link_clicked', { target })
     }
+    await userEvent.click(screen.getByRole('link', { name: 'Oder kostenlos anmelden' }))
+    expect(track).toHaveBeenLastCalledWith('signup_cta_clicked', { place: 'landing_app' })
     // "Preise" in the pitch, not the header's.
     await userEvent.click(within(screen.getByText(/Der Lotsen-Check läuft über Tokens/)).getByRole('link'))
     expect(track).toHaveBeenLastCalledWith('landing_link_clicked', { target: 'pricing' })
+  })
+
+  it('folds the FAQ answers and counts which one a guest opens', async () => {
+    const track = vi.fn()
+    window.umami = { track }
+    renderLandingPage()
+
+    const entry = screen.getByRole('heading', { name: 'Kann ich auch ohne Anmeldung lernen?' }).closest('details')!
+    expect(entry).not.toHaveAttribute('open')
+    await userEvent.click(within(entry).getByText('Kann ich auch ohne Anmeldung lernen?'))
+    expect(entry).toHaveAttribute('open')
+    await vi.waitFor(() =>
+      expect(track).toHaveBeenCalledExactlyOnceWith('landing_faq_opened', { question: 'ohne-anmeldung' }),
+    )
   })
 
   it('counts nothing for a logged-in visitor', async () => {
@@ -66,6 +82,9 @@ describe('LandingPage', () => {
     expect(screen.getByRole('link', { name: 'Zum Lernen' })).toHaveAttribute('href', '/learn')
     expect(screen.queryByLabelText('E-Mail-Adresse')).not.toBeInTheDocument()
     expect(screen.queryByText(/Tokens für KI-gestützte Auswertungen/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Tokens für den Lotsen-Check/)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Jetzt Fragen üben' })).toHaveAttribute('href', '/learn')
+    expect(screen.queryByRole('link', { name: 'Oder kostenlos anmelden' })).not.toBeInTheDocument()
   })
 
   it('renders the headline, the header brand link, and the sign-up entry points', () => {
@@ -82,18 +101,14 @@ describe('LandingPage', () => {
     expect(screen.getByRole('heading', { name: 'Jetzt loslegen' })).toBeInTheDocument()
     expect(screen.getByLabelText('E-Mail-Adresse')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Code anfordern' })).toBeInTheDocument()
-    // The signup bonus, under the hero button only (the form is for returning learners too).
+    // The signup bonus, under the hero button and beside the form (not in it: returning learners use it too).
+    expect(screen.getByText('10 Tokens für den Lotsen-Check')).toBeInTheDocument()
     expect(screen.getByText(/Auswertungen geschenkt$/)).toHaveTextContent('Mit Anmeldung 10 Tokens')
     expect(screen.queryByText(/Jetzt anmelden und/)).not.toBeInTheDocument()
   })
 
   it('explains how the app works and the free/premium split', () => {
     renderLandingPage()
-
-    expect(screen.getByRole('heading', { name: "So funktioniert's" })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Originalfragen üben' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Mit der amtlichen Antwort vergleichen' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Selbst bewerten' })).toBeInTheDocument()
 
     expect(screen.getByRole('heading', { name: 'Warum SKS Lotse?' })).toBeInTheDocument()
 
@@ -112,7 +127,7 @@ describe('LandingPage', () => {
       'href',
       '/learn',
     )
-    expect(screen.getByText('alle Fragen frei üben, ohne Lernstand')).toBeInTheDocument()
+    expect(screen.getByText(/ohne Anmeldung, ohne Werbung/i)).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Kann ich auch ohne Anmeldung lernen?' })).toBeInTheDocument()
   })
 

@@ -71,6 +71,8 @@ describe('RefreshPracticePage', () => {
 
   it('plays the sent questions in order, although they are still gelernt', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }))
+    const track = vi.fn()
+    vi.stubGlobal('umami', { track })
     const fetchMock = mockBackend([question(2, 9), question(1, 7)])
     renderPage()
 
@@ -80,6 +82,7 @@ describe('RefreshPracticePage', () => {
 
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: 'Lösung anzeigen' }))
+    expect(track).toHaveBeenCalledWith('answer_revealed', { mode: 'refresh' })
     await user.click(screen.getByRole('radio', { name: 'Richtig' }))
     await user.click(screen.getByRole('button', { name: 'Weiter' }))
 
