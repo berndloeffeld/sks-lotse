@@ -53,6 +53,10 @@ export function trackEvent(name: string, data?: Record<string, string | number>)
   }
 }
 
+// The way of learning a practice round belongs to, sent with answer_revealed, round_completed and
+// round_left. The topic itself isn't sent: the page view before shows it.
+export type RoundMode = 'topic' | 'focus' | 'refresh'
+
 // Where a guest was invited to sign up, sent with signup_cta_clicked: which invitation brings
 // guests to the login. Fixed keys only (ADR-0030).
 export type SignupPlace =

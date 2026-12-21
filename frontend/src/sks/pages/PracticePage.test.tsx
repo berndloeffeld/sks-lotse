@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -513,6 +513,66 @@ describe('PracticePage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Lernen' })).toBeInTheDocument()
   })
 
+  describe('analytics of a round', () => {
+    const track = vi.fn()
+    // question_graded has its own meaning per answer; here only the round's events count.
+    const roundEvents = () => track.mock.calls.filter(([name]) => name !== 'question_graded')
+    const graded = { question_id: 1, progress: 0.4, learned: false }
+
+    beforeEach(() => {
+      track.mockClear()
+      vi.stubGlobal('umami', { track })
+    })
+
+    it('counts a round left early with how far it got', async () => {
+      mockBackend({ questions: [question(1, 7), question(2, 8)], grades: [jsonResponse(graded)] })
+      const { unmount } = renderPracticePage()
+
+      await revealAndGrade('Richtig')
+      await screen.findByText('Frage 2 von 2')
+      unmount()
+
+      expect(roundEvents()).toEqual([
+        ['answer_revealed', { mode: 'topic' }],
+        ['round_left', { mode: 'topic', answered: 1, questions: 2 }],
+      ])
+    })
+
+    it('counts a finished round as completed, not as left', async () => {
+      mockBackend({ grades: [jsonResponse(graded)] })
+      const { unmount } = renderPracticePage()
+
+      await revealAndGrade('Richtig')
+      await screen.findByRole('heading', { name: 'Runde beendet' })
+      unmount()
+
+      expect(roundEvents()).toEqual([
+        ['answer_revealed', { mode: 'topic' }],
+        ['round_completed', { mode: 'topic', questions: 1 }],
+      ])
+    })
+
+    it('does not count a round interrupted by the session running out', async () => {
+      mockBackend({})
+      const { unmount } = renderPracticePage()
+      await screen.findByRole('heading', { name: 'Frage 7?' })
+
+      useAuthStore.setState({ isAuthenticated: false })
+      unmount()
+
+      expect(track).not.toHaveBeenCalledWith('round_left', expect.anything())
+    })
+
+    it('does not count an empty round', async () => {
+      mockBackend({ progress: [{ question_id: 1, progress: 1, learned: true }] })
+      const { unmount } = renderPracticePage()
+      await screen.findByRole('heading', { name: 'Alles gelernt' })
+      unmount()
+
+      expect(track).not.toHaveBeenCalled()
+    })
+  })
+
   it('lists every question of the topic below the run', async () => {
     mockBackend({ questions: [question(1, 7), question(2, 8)] })
     renderPracticePage()
@@ -580,11 +640,29 @@ describe('PracticePage without a login', () => {
     expect(fetchMock).not.toHaveBeenCalled()
     // Counted apart from the learners' question_graded.
     expect(track.mock.calls).toEqual([
+      ['guest_answer_revealed', undefined],
       ['guest_question_graded', { outcome: 'richtig' }],
+      ['guest_answer_revealed', undefined],
       ['guest_question_graded', { outcome: 'falsch' }],
       ['guest_round_completed', { questions: 2 }],
     ])
     delete window.umami
+  })
+
+  it('counts a round a guest leaves early, but not one the session check turns into a learner’s', async () => {
+    mockBackend({})
+    const track = vi.fn()
+    vi.stubGlobal('umami', { track })
+
+    const left = renderPracticePage()
+    left.unmount()
+    expect(track.mock.calls).toEqual([['guest_round_left', { answered: 0, questions: 2 }]])
+
+    track.mockClear()
+    renderPracticePage()
+    act(() => useAuthStore.setState({ isAuthenticated: true }))
+    expect(await screen.findByText('Frage 1 von 1')).toBeInTheDocument()
+    expect(track).not.toHaveBeenCalled()
   })
 
   it('says a topic the catalog does not have was not found, with the way to the topic list', () => {

@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-import { trackEvent } from '../analytics'
+import { trackEvent, type RoundMode } from '../analytics'
 import { apiClient } from '../api/client'
 import type { GradingOutcome, Question, QuestionProgress } from '../api/types'
 import { GRADING_OUTCOMES as OUTCOMES, OUTCOME_LABELS } from '../labels'
@@ -83,6 +83,8 @@ interface PracticeRunProps {
   // A learner's run kept in this tab under this key (savedRun.ts), so it goes on where it stood
   // after the session ran out and the learner logged in again.
   resumeKey?: string
+  // Which way of learning the round belongs to, for the analytics events only.
+  mode?: RoundMode
 }
 
 // The learning loop for one run (ADR-0023): read the question, optionally
@@ -99,6 +101,7 @@ export function PracticeRun({
   exit = TOPIC_EXIT,
   guest = false,
   resumeKey,
+  mode = 'topic',
 }: PracticeRunProps) {
   const userId = useAuthStore((state) => state.user?.id)
   // Only a learner's run is kept: a guest's counts for nothing beyond the round anyway.
@@ -118,7 +121,12 @@ export function PracticeRun({
   const noteRef = useRef<HTMLTextAreaElement>(null)
   const statusRef = useRef<HTMLDivElement>(null)
   const revealRef = useRef<HTMLButtonElement>(null)
-  const enterShortcut = useEnterShortcut(() => setPhase('assess'))
+  const reveal = () => {
+    if (guest) trackEvent('guest_answer_revealed')
+    else trackEvent('answer_revealed', { mode })
+    setPhase('assess')
+  }
+  const enterShortcut = useEnterShortcut(reveal)
   const styles = formStyles('light')
 
   // Keyboard flow: each phase hands focus to the control the learner needs next, so the whole
@@ -150,6 +158,25 @@ export function PracticeRun({
       if (useAuthStore.getState().isAuthenticated) forgetSavedRun(savedKey)
     }
   }, [savedKey])
+
+  // How far the round is, for the cleanup below, which runs once and would otherwise see the start.
+  const roundRef = useRef({ answered: tally.length, questions: run.length })
+  useEffect(() => {
+    roundRef.current = { answered: tally.length, questions: run.length }
+  }, [tally, run])
+
+  // A round left before its last question was graded. Not when the session changed underneath it:
+  // a learner's round goes on after the login (see above), and a guest's page that turns out to
+  // have a session becomes the learner's (PracticePage). Closing the browser tab isn't seen.
+  useEffect(
+    () => () => {
+      const { answered, questions: total } = roundRef.current
+      if (answered >= total || useAuthStore.getState().isAuthenticated === guest) return
+      if (guest) trackEvent('guest_round_left', { answered, questions: total })
+      else trackEvent('round_left', { mode, answered, questions: total })
+    },
+    [guest, mode],
+  )
 
   const startRun = (includeLearned: boolean) => {
     setRun(buildRun(questions, standings, includeLearned || keepLearned, keepOrder))
@@ -185,6 +212,7 @@ export function PracticeRun({
     const result = await apiClient.post<QuestionProgress>(`/progress/questions/${question.id}`, { outcome: chosen })
     const learnedNow = result.learned && !standings.get(question.id)?.learned
     trackEvent('question_graded', { outcome: chosen })
+    if (index === run.length - 1) trackEvent('round_completed', { mode, questions: run.length })
     if (learnedNow) {
       trackEvent('question_learned')
       setNewlyLearned((n) => n + 1)
@@ -329,7 +357,7 @@ export function PracticeRun({
               <span className="text-xs text-ink-soft">Enter: Lösung anzeigen · Shift+Enter: neue Zeile</span>
             ) : null}
           </label>
-          <button ref={revealRef} type="button" className={buttonClass('primary')} onClick={() => setPhase('assess')}>
+          <button ref={revealRef} type="button" className={buttonClass('primary')} onClick={reveal}>
             Lösung anzeigen
           </button>
         </>
