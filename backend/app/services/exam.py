@@ -116,6 +116,8 @@ def stats(db: Session, user: User) -> ExamStats:
         recent=[
             ExamStatsPoint(exam_id=exam_id, submitted_at=submitted_at, points=total, result=result_for(total))
             for (exam_id, submitted_at, _), total in list(zip(per_attempt, totals, strict=True))[-10:]
+            # Always true, a graded exam was submitted; it only tells mypy so.
+            if submitted_at is not None
         ],
         group_scores=[
             ExamGroupScore(subject_group=g, points=got, max_points=possible)
